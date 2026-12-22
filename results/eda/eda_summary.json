@@ -1,0 +1,295 @@
+{
+  "datasets": {
+    "matbench_steels": {
+      "dataset": "matbench_steels",
+      "unit": "MPa",
+      "n_samples": 312,
+      "target_stats": {
+        "mean": 1420.9983974358975,
+        "std_pop": 301.40997555292756,
+        "std_sample": 301.89416859686656,
+        "min": 1005.9,
+        "q25": 1219.475,
+        "median": 1344.2,
+        "q75": 1576.075,
+        "max": 2510.3,
+        "iqr": 356.60000000000014,
+        "iqr_outlier_count": 13,
+        "skewness": 1.3967910593234585
+      },
+      "elements_per_compound": {
+        "min": 10,
+        "max": 13,
+        "mean": 11.717948717948717,
+        "median": 12.0,
+        "distribution": {
+          "10": 1,
+          "11": 100,
+          "12": 197,
+          "13": 14
+        }
+      },
+      "element_frequency": {
+        "n_unique_elements": 14,
+        "top_15": [
+          {
+            "element": "Al",
+            "count": 312,
+            "pct": 100.0
+          },
+          {
+            "element": "Si",
+            "count": 312,
+            "pct": 100.0
+          },
+          {
+            "element": "Cr",
+            "count": 312,
+            "pct": 100.0
+          },
+          {
+            "element": "Mn",
+            "count": 312,
+            "pct": 100.0
+          },
+          {
+            "element": "Fe",
+            "count": 312,
+            "pct": 100.0
+          },
+          {
+            "element": "Co",
+            "count": 312,
+            "pct": 100.0
+          },
+          {
+            "element": "Ni",
+            "count": 312,
+            "pct": 100.0
+          },
+          {
+            "element": "Mo",
+            "count": 312,
+            "pct": 100.0
+          },
+          {
+            "element": "V",
+            "count": 310,
+            "pct": 99.36
+          },
+          {
+            "element": "Nb",
+            "count": 310,
+            "pct": 99.36
+          },
+          {
+            "element": "C",
+            "count": 286,
+            "pct": 91.67
+          },
+          {
+            "element": "Ti",
+            "count": 195,
+            "pct": 62.5
+          },
+          {
+            "element": "N",
+            "count": 43,
+            "pct": 13.78
+          },
+          {
+            "element": "W",
+            "count": 16,
+            "pct": 5.13
+          }
+        ],
+        "rare_elements_lt5_count": 0,
+        "rare_elements_lt5_sample": []
+      },
+      "duplicates": {
+        "exact_formula_string": 0,
+        "reduced_formula": 0,
+        "normalized_6dp": 0,
+        "normalized_4dp": 0,
+        "normalized_6dp_groups": []
+      }
+    },
+    "matbench_expt_gap": {
+      "dataset": "matbench_expt_gap",
+      "unit": "eV",
+      "n_samples": 4604,
+      "target_stats": {
+        "mean": 0.9759513466550827,
+        "std_pop": 1.4448773868882805,
+        "std_sample": 1.4450343278963889,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 1.8125,
+        "max": 11.7,
+        "iqr": 1.8125,
+        "iqr_outlier_count": 121,
+        "skewness": 1.932464436580729
+      },
+      "elements_per_compound": {
+        "min": 2,
+        "max": 4,
+        "mean": 3.0510425716768026,
+        "median": 3.0,
+        "distribution": {
+          "2": 1041,
+          "3": 2287,
+          "4": 1276
+        }
+      },
+      "element_frequency": {
+        "n_unique_elements": 81,
+        "top_15": [
+          {
+            "element": "O",
+            "count": 1090,
+            "pct": 23.68
+          },
+          {
+            "element": "Se",
+            "count": 676,
+            "pct": 14.68
+          },
+          {
+            "element": "S",
+            "count": 652,
+            "pct": 14.16
+          },
+          {
+            "element": "Te",
+            "count": 418,
+            "pct": 9.08
+          },
+          {
+            "element": "Cu",
+            "count": 390,
+            "pct": 8.47
+          },
+          {
+            "element": "Ga",
+            "count": 371,
+            "pct": 8.06
+          },
+          {
+            "element": "In",
+            "count": 366,
+            "pct": 7.95
+          },
+          {
+            "element": "Ge",
+            "count": 354,
+            "pct": 7.69
+          },
+          {
+            "element": "Li",
+            "count": 346,
+            "pct": 7.52
+          },
+          {
+            "element": "P",
+            "count": 340,
+            "pct": 7.38
+          },
+          {
+            "element": "Sb",
+            "count": 338,
+            "pct": 7.34
+          },
+          {
+            "element": "Ba",
+            "count": 269,
+            "pct": 5.84
+          },
+          {
+            "element": "Si",
+            "count": 260,
+            "pct": 5.65
+          },
+          {
+            "element": "Sn",
+            "count": 258,
+            "pct": 5.6
+          },
+          {
+            "element": "B",
+            "count": 238,
+            "pct": 5.17
+          }
+        ],
+        "rare_elements_lt5_count": 1,
+        "rare_elements_lt5_sample": [
+          "Xe"
+        ]
+      },
+      "duplicates": {
+        "exact_formula_string": 0,
+        "reduced_formula": 0,
+        "normalized_6dp": 3,
+        "normalized_4dp": 3,
+        "normalized_6dp_groups": [
+          [
+            {
+              "mbid": "mb-expt-gap-1087",
+              "formula": "Cu1.8S1",
+              "target": 2.3
+            },
+            {
+              "mbid": "mb-expt-gap-1121",
+              "formula": "Cu9S5",
+              "target": 0.0
+            }
+          ],
+          [
+            {
+              "mbid": "mb-expt-gap-1785",
+              "formula": "In1.5Cu0.5Se2.5",
+              "target": 1.24
+            },
+            {
+              "mbid": "mb-expt-gap-1829",
+              "formula": "In3CuSe5",
+              "target": 0.6
+            }
+          ],
+          [
+            {
+              "mbid": "mb-expt-gap-3856",
+              "formula": "Te0.5Se0.5",
+              "target": 1.0
+            },
+            {
+              "mbid": "mb-expt-gap-3881",
+              "formula": "TeSe",
+              "target": 1.58
+            }
+          ]
+        ]
+      },
+      "band_gap_breakdown": {
+        "zero_gap_count": 2450,
+        "zero_gap_share": 0.5321459600347523,
+        "nonzero_gap_count": 2154,
+        "nonzero_gap_share": 0.4678540399652476,
+        "nonzero_mean": 2.0860167130919223,
+        "nonzero_std_pop": 1.4651319136262297,
+        "nonzero_median": 1.93,
+        "pv_window_1p1_to_1p6_count": 308
+      }
+    }
+  },
+  "combined_vocabulary": {
+    "steels_unique_elements": 14,
+    "gap_unique_elements": 81,
+    "union_unique_elements": 81
+  },
+  "plots": [
+    "target_distributions.png",
+    "elements_per_compound.png",
+    "element_frequencies.png"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "phase": "phase1_data",
+  "datasets": {
+    "matbench_steels": {
+      "expected_n": 312,
+      "target_col": "yield strength",
+      "unit": "MPa"
+    },
+    "matbench_expt_gap": {
+      "expected_n": 4604,
+      "target_col": "gap expt",
+      "unit": "eV"
+    }
+  },
+  "outer_cv": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 18012019
+  },
+  "inner_val": {
+    "val_fraction": 0.15,
+    "seed": 42
+  }
+}

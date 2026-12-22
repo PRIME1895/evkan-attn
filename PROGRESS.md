@@ -14,4 +14,16 @@
 - **Planning & documentation:**
   - Authored `docs/IMPLEMENTATION_PLAN.md` (phased roadmap, 9-item risk register, time estimate) and Phase 0 entries in `docs/VIVA_NOTES.md`.
 - **Verification:** `pytest tests/test_phase0_env.py` passed (`17/17` tests).
-- **Awaiting user approval before starting Phase 1** (including confirmation on handling `crabnet` in Phase 2 via either an isolated legacy Python 3.10 check env or a clearly labelled PyTorch reimplementation inside `.venv`).
+
+## Phase 1 — Data Pipeline & EDA (Completed)
+
+- **Data modules (`src/data/`):**
+  - [formula_parser.py](file:///home/PRIME1895/Ev-KAN/src/data/formula_parser.py): `pymatgen`-backed formula parser supporting parentheses, square brackets, nested groups, and decimals while rejecting empty/malformed/dummy/zero-coefficient inputs and enforcing canonical sorting by atomic number $Z$ with $\sum f_i = 1.0$.
+  - [datasets.py](file:///home/PRIME1895/Ev-KAN/src/data/datasets.py): Loads `matbench_steels` (asserted $N=312$, MPa) and `matbench_expt_gap` (asserted $N=4,604$, eV) via `matminer`, verifying zero nulls and normalized stoichiometry across all 4,916 compounds.
+  - [splits.py](file:///home/PRIME1895/Ev-KAN/src/data/splits.py): Reproduces official Matbench 5-fold outer splits (`KFold(n_splits=5, shuffle=True, random_state=18012019)`) verified against `matbench_v0.1_validation_subset.json`, plus deterministic 15% inner validation splits (stratified on `target == 0.0` for `matbench_expt_gap`).
+  - [scalers.py](file:///home/PRIME1895/Ev-KAN/src/data/scalers.py): Leak-free `TargetScaler` (with analytical `unscale_std` and `unscale_variance` scaling by $\sigma_y^2$) and `FeatureScaler`.
+- **Exploratory Data Analysis (`scripts/run_eda.py`, `docs/EDA.md`):**
+  - Generated [eda_summary.json](file:///home/PRIME1895/Ev-KAN/results/eda/eda_summary.json), [EDA.md](file:///home/PRIME1895/Ev-KAN/docs/EDA.md), and 3 plots in `results/eda/`.
+  - Key findings: `53.21%` (`2,450/4,604`) of `matbench_expt_gap` are zero-gap metals; steels average `11.72` elements/compound with `Co`, `Ni`, `Mo` in 100% of rows; `matbench_expt_gap` spans `81` unique elements and contains `3` normalized stoichiometry duplicate pairs with divergent experimental band gaps (`Cu1.8S1`/`Cu9S5`, `In1.5Cu0.5Se2.5`/`In3CuSe5`, `Te0.5Se0.5`/`TeSe`).
+- **Verification:** `pytest tests/test_phase0_env.py tests/test_data.py` passed (`40/40` tests).
+- **Awaiting user approval before starting Phase 2 (Baselines).**
