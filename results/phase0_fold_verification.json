@@ -1,0 +1,93 @@
+{
+  "official_source": "https://raw.githubusercontent.com/materialsproject/matbench/main/matbench/matbench_v0.1_validation.json",
+  "official_validation_sha256": "94c17bc3dac32c67d33d69289927a5fec174497e74bbc47293e23d3d147e9a6d",
+  "kfold_params": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 18012019
+  },
+  "tasks": {
+    "matbench_steels": {
+      "n_samples": 312,
+      "all_folds_exact_match": true,
+      "folds": {
+        "fold_0": {
+          "n_train": 249,
+          "n_test": 63,
+          "exact_train_match": true,
+          "exact_test_match": true,
+          "overlap_count": 0
+        },
+        "fold_1": {
+          "n_train": 249,
+          "n_test": 63,
+          "exact_train_match": true,
+          "exact_test_match": true,
+          "overlap_count": 0
+        },
+        "fold_2": {
+          "n_train": 250,
+          "n_test": 62,
+          "exact_train_match": true,
+          "exact_test_match": true,
+          "overlap_count": 0
+        },
+        "fold_3": {
+          "n_train": 250,
+          "n_test": 62,
+          "exact_train_match": true,
+          "exact_test_match": true,
+          "overlap_count": 0
+        },
+        "fold_4": {
+          "n_train": 250,
+          "n_test": 62,
+          "exact_train_match": true,
+          "exact_test_match": true,
+          "overlap_count": 0
+        }
+      }
+    },
+    "matbench_expt_gap": {
+      "n_samples": 4604,
+      "all_folds_exact_match": true,
+      "folds": {
+        "fold_0": {
+          "n_train": 3683,
+          "n_test": 921,
+          "exact_train_match": true,
+          "exact_test_match": true,
+          "overlap_count": 0
+        },
+        "fold_1": {
+          "n_train": 3683,
+          "n_test": 921,
+          "exact_train_match": true,
+          "exact_test_match": true,
+          "overlap_count": 0
+        },
+        "fold_2": {
+          "n_train": 3683,
+          "n_test": 921,
+          "exact_train_match": true,
+          "exact_test_match": true,
+          "overlap_count": 0
+        },
+        "fold_3": {
+          "n_train": 3683,
+          "n_test": 921,
+          "exact_train_match": true,
+          "exact_test_match": true,
+          "overlap_count": 0
+        },
+        "fold_4": {
+          "n_train": 3684,
+          "n_test": 920,
+          "exact_train_match": true,
+          "exact_test_match": true,
+          "overlap_count": 0
+        }
+      }
+    }
+  }
+}

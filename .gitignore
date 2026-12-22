@@ -1,0 +1,24 @@
+# Virtual environments & caches
+.venv/
+.venv_legacy/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Large cached datasets / raw external downloads / checkpoints
+data/raw/
+data/external/
+*.pt
+*.pth
+*.ckpt
+*.h5
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/

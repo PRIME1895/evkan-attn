@@ -1,0 +1,32 @@
+{
+  "phase": "phase0",
+  "os": "Linux-6.18.70-1-lts-x86_64-with-glibc2.44",
+  "python_version": "3.12.15",
+  "cuda_available": true,
+  "cuda_runtime_version": "13.2",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "gpu_total_vram_mib": 3790.0,
+  "packages": {
+    "torch": "2.16.0+cu132",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.5.0",
+    "pymatgen": "2026.12.15",
+    "matminer": "0.10.1",
+    "smact": "4.0.0",
+    "pymoo": "0.6.2",
+    "fastapi": "0.168.4",
+    "uvicorn": "0.58.0",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "matbench_protocol": {
+    "loader": "matminer.datasets.load_dataset",
+    "splitter": "sklearn.model_selection.KFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 18012019,
+    "verified_against": "matbench_v0.1_validation.json"
+  }
+}

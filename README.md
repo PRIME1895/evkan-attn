@@ -1,0 +1,38 @@
+# EvKAN-Attn: Uncertainty-Aware Kolmogorov–Arnold Composition Attention Networks for Sustainable Inverse Materials Design
+
+Interdisciplinary project covering **23CHY115 — Introduction to Materials Informatics** and **User Interface Design (HTML5, CSS3, Vanilla JavaScript)**.
+
+## Repository Structure
+
+```text
+Ev-KAN/
+├── configs/        # Experiment and optimization configurations
+├── data/           # Curated datasets, Matbench split verification subset, elements.json
+├── docs/           # Implementation plan, viva notes, EDA, UID spec, report, slides
+├── src/
+│   ├── data/       # Formula parsing, Matbench/Matminer loading, Magpie featurization
+│   ├── models/     # Baselines, KAN layers, EvKAN-Attn, Deep Ensemble
+│   ├── train/      # Evidential loss, training loops, reproducibility utilities
+│   ├── eval/       # Cross-validation metrics, UQ calibration, OOD & stress tests
+│   ├── design/     # Sustainability scoring & pymoo NSGA-II inverse optimization
+│   └── api/        # FastAPI inference service
+├── web/            # Pure HTML5/CSS3/Vanilla JS interactive workbench
+├── tests/          # Automated Python and JavaScript test suites
+├── results/        # Logged metrics, figures, and run configs
+├── scripts/        # CLI entrypoints
+├── PROGRESS.md     # Phased execution log
+└── requirements.txt
+```
+
+## Setup (Phase 0)
+
+Requires Python 3.12 (see `docs/IMPLEMENTATION_PLAN.md` and `configs/phase0_env.json` for why Python 3.12 is used instead of system 3.14 or legacy `matbench==0.6` pins):
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/verify_matbench_folds.py
+.venv/bin/pytest tests/test_phase0_env.py
+```
+
+*(Single-command train, evaluate, optimize, and launch instructions will be added as Phases 1–7 are completed.)*
