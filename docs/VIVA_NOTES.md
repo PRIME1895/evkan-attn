@@ -124,5 +124,33 @@ Running notes explaining every module, engineering decision, mathematical formul
 4. **Q: Why tune the evidence regularizer weight $\lambda$ on inner validation NLL instead of fixing a constant?**
    - **A:** Too small a $\lambda$ lets the head inflate $(\nu, \alpha)$ on training residuals (underestimating uncertainty), whereas too large a $\lambda$ suppresses $(\nu, \alpha)$ toward $(\varepsilon, 1+\varepsilon)$ and degrades accuracy. Tuning $\lambda$ strictly on `inner_val` balances sharpness and calibration without leaking outer test splits. On fold-0 profiling (`results/phase3_profile.json`), inner validation selected $\lambda = 0.01$ on `matbench_steels` (`152,420` params, `65.18 MiB` peak VRAM, `20.8s`) and $\lambda = 0.001$ on `matbench_expt_gap` (`73.64 MiB` peak VRAM, `88.4s`)—well below the `1.5 GB` laptop VRAM budget.
 
+---
+
+## Phase 4: Comprehensive Evaluation, Ablations, UQ, OOD & Stress Tests
+
+### Module Summary
+- **`src/eval/uncertainty.py`:** Implements Student-t marginal NLL and Gaussian NLL in original units, empirical vs. expected central-interval calibration curves (`ECE`, `RMSCE`, 95% coverage & mean interval width), sparsification error curves (`AUSE` vs. oracle error ranking), Pearson/Spearman uncertainty-error correlations, non-negative band-gap clipping with separate metal ($E_g = 0$) vs. non-metal ($E_g > 0$) evaluation, and ID vs. OOD separation statistics (AUROC and one-sided Mann–Whitney U tests).
+- **`src/models/ensemble.py`:** Reuses the exact `EvKANAttn` backbone with `head_mode="gaussian"` across $M=5$ independent seeds, applying Lakshminarayanan et al. (2017) mixture decomposition ($\sigma_{\text{ale}}^2 = \frac{1}{M}\sum \sigma_{\text{ale}, m}^2$, $\sigma_{\text{epi}}^2 = \frac{1}{M}\sum (\mu_m - \bar{\mu})^2$) for direct comparison against single-pass evidential UQ.
+- **`src/eval/ood_and_stress.py`:** Builds leak-free leave-element-out (`Steels: Leave-W-Out`, `Gap: Leave-Te-Out`, `Gap: Leave-Halides-Out`) and K-Means leave-cluster-out (`Steels: Leave-Cluster-Out`) OOD splits, plus training-only Gaussian label-noise injection ($\eta \in \{0.0, 0.1, 0.25, 0.5\}\sigma_{\text{train}}$) and nested training-set subsampling ($\{20\%, 40\%, 60\%, 80\%, 100\%\}$) compared alongside `Magpie XGBoost`.
+- **`src/eval/interpretability.py` & `src/eval/plotting.py`:** Extracts head-averaged attention heatmaps and top-magnitude univariate B-spline edge activations (`results/eval/splines_*.json`) labeled explicitly as surrogate sensitivities rather than physical laws.
+
+### Likely Examiner Questions & Answers
+
+1. **Q: What is the theoretical caveat with Deep Evidential Regression's aleatoric/epistemic split (Meinert et al., 2023)?**
+   - **A:** Meinert et al. (AAAI 2023) proved that Deep Evidential Regression is a regularization-steered heuristic rather than exact second-order Bayesian inference: the regularizer $|y-\gamma|(2\nu+\alpha)$ induces optimization coupling between $\gamma$, $\nu$, and $\alpha$ that can cause $(\sigma_{\text{ale}}, \sigma_{\text{epi}})$ to conflate or vary sensitively with $\lambda$. That is why we test OOD behavior, noise injection, calibration, sparsification, and a 5-member Deep Ensemble empirically and report only what the data actually shows.
+
+2. **Q: Why evaluate `matbench_expt_gap` separately on metals ($E_g = 0$) vs. non-metals ($E_g > 0$) and clip displayed predictions at zero?**
+   - **A:** Over half (`53.21%`) of `matbench_expt_gap` consists of zero-gap metals. Physical band gaps cannot be negative, so clipping negative regression outputs at `0.0` eV removes unphysical predictions, while separate metal/non-metal reporting exposes whether a model merely predicts near-zero averages or genuinely discriminates semiconductors from metals.
+
+3. **Q: What does AUSE (Area Under Sparsification Error) measure compared to calibration ECE?**
+   - **A:** Calibration checks whether interval widths match true error frequencies globally (average scale accuracy). Sparsification and AUSE check *ranking* quality—whether dropping the most uncertain compounds reduces test MAE almost as steeply as an oracle sorting by true $|y - \hat{y}|$.
+
+4. **Q: Why match the MLP ablation parameter count (`153,284` vs `152,420`) to `EvKAN-Attn`?**
+   - **A:** Each `KANLinear` edge holds $G + p + 2$ scalar parameters (`10x` a standard linear weight for `G=5, p=3`). If an MLP ablation kept the same hidden width `32`, it would have ~`5x` fewer parameters and confound architectural inductive bias with raw capacity. Scaling the MLP hidden width by `10x` isolates the spline activation mechanism at matched parameter budget.
+
+5. **Q: Did your OOD and noise-injection experiments support or challenge Deep Evidential Regression's epistemic/aleatoric disentanglement?**
+   - **A:** They empirically confirmed **Meinert et al. (2023)**'s nuance! While single-pass `EvKAN-Attn` gave strong in-distribution error correlation on `matbench_expt_gap` (Spearman $\rho = 0.708$) and increased $\sigma_{\text{epi}}$ on `Gap: Leave-Halides-Out` (ratio `1.36`, $p = 1.46 \times 10^{-6}$) and `Steels: Leave-Cluster-Out` (AUROC `0.661`, $p = 4.74 \times 10^{-3}$), it failed to elevate $\sigma_{\text{epi}}$ on `Gap: Leave-Te-Out` (ratio `0.72`, AUROC `0.478`) because `Mat2Vec` smoothly relates unseen `Te` to `Se`/`S`, and injected label noise increased *both* $\sigma_{\text{ale}}$ and $\sigma_{\text{epi}}$. In contrast, the `5x` Deep Ensemble raised $\sigma_{\text{epi}}$ reliably on all 4 OOD splits (AUROC `0.68–0.80`), though at `5x` cost and worse MAE on `expt_gap` (`0.583` vs `0.430` eV). We report these strengths and limitations transparently.
+
+
 
 

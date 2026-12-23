@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import time
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -15,6 +16,43 @@ from src.models.baselines import count_trainable_parameters
 from src.models.evkan_attn import EvKANAttn
 from src.train.losses import evidential_loss, nig_nll_loss
 from src.train.seed import get_peak_vram_mb, reset_peak_vram, seed_everything
+
+
+def gaussian_nll_loss(y: torch.Tensor, mu: torch.Tensor, var: torch.Tensor) -> torch.Tensor:
+    """Mean Gaussian negative log-likelihood for heteroscedastic deep ensemble members."""
+    return 0.5 * (torch.log(2.0 * np.pi * var) + (y - mu).pow(2) / var).mean()
+
+
+def save_evkan_checkpoint(
+    path: Path,
+    model: EvKANAttn,
+    scaler: TargetScaler,
+    model_kwargs: dict[str, Any],
+    meta: dict[str, Any],
+) -> None:
+    """Persist trained model state, TargetScaler stats, and metadata."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(
+        {
+            "state_dict": model.state_dict(),
+            "scaler": scaler.state_dict(),
+            "model_kwargs": model_kwargs,
+            "meta": meta,
+        },
+        path,
+    )
+
+
+def load_evkan_checkpoint(
+    path: Path, device: torch.device | str = "cpu"
+) -> tuple[EvKANAttn, TargetScaler, dict[str, Any]]:
+    """Restore trained EvKANAttn model and TargetScaler from disk."""
+    payload = torch.load(path, map_location=device, weights_only=False)
+    model = EvKANAttn(**payload["model_kwargs"]).to(device)
+    model.load_state_dict(payload["state_dict"])
+    model.eval()
+    scaler = TargetScaler.from_state_dict(payload["scaler"])
+    return model, scaler, payload.get("meta", {})
 
 
 def unscale_evidential_outputs(
@@ -112,7 +150,8 @@ def _train_single_run(
     max_epochs: int,
     batch_size: int,
     patience: int,
-    evidential: bool,
+    head_mode: str,
+    min_epochs: int = 15,
 ) -> tuple[EvKANAttn, dict[str, Any]]:
     seed_everything(seed)
     model = EvKANAttn(**model_kwargs).to(device)
@@ -134,10 +173,12 @@ def _train_single_run(
             idx = perm[start : start + batch_size]
             optimizer.zero_grad(set_to_none=True)
             out = model(tr_ids[idx], tr_frac[idx], tr_mask[idx])
-            if evidential:
+            if head_mode == "evidential":
                 loss, _, _ = evidential_loss(
                     y_tr_s[idx], out.gamma, out.nu, out.alpha, out.beta, reg_weight=reg_weight
                 )
+            elif head_mode == "gaussian":
+                loss = gaussian_nll_loss(y_tr_s[idx], out.gamma, out.aleatoric_var)
             else:
                 loss = F.mse_loss(out.gamma, y_tr_s[idx])
 
@@ -154,12 +195,14 @@ def _train_single_run(
             val_out = model(val_ids, val_frac, val_mask)
             val_pred = scaler.inverse_transform(val_out.gamma.cpu().numpy())
             val_mae = float(np.mean(np.abs(y_val_true - val_pred)))
-            if evidential:
-                # Select checkpoint by Student-t NLL on validation in original units:
-                # NLL(orig) = NLL(scaled) + log(scaler.std_)
+            if head_mode == "evidential":
                 val_nll_s = nig_nll_loss(
                     y_val_s, val_out.gamma, val_out.nu, val_out.alpha, val_out.beta
                 ).mean()
+                val_nll = float(val_nll_s.item() + np.log(scaler.std_))
+                score = val_nll
+            elif head_mode == "gaussian":
+                val_nll_s = gaussian_nll_loss(y_val_s, val_out.gamma, val_out.aleatoric_var)
                 val_nll = float(val_nll_s.item() + np.log(scaler.std_))
                 score = val_nll
             else:
@@ -173,7 +216,7 @@ def _train_single_run(
             best_state = copy.deepcopy(model.state_dict())
             best_epoch = epoch
             no_improve = 0
-        else:
+        elif epoch >= min_epochs:
             no_improve += 1
             if no_improve >= patience:
                 break
@@ -203,6 +246,7 @@ def train_eval_evkan_fold(
     seed: int,
     tune_lambda: bool = True,
     fixed_lambda: float = 0.01,
+    lambda_grid_override: list[float] | None = None,
 ) -> tuple[EvKANAttn, TargetScaler, dict[str, np.ndarray], dict[str, Any]]:
     """Train EvKAN-Attn on one fold, tuning evidence lambda on inner_val only."""
     t0 = time.perf_counter()
@@ -221,10 +265,13 @@ def train_eval_evkan_fold(
     val_frac = fracs[inner_val_idx].to(device, non_blocking=True)
     val_mask = pad_mask[inner_val_idx].to(device, non_blocking=True)
 
-    evidential = bool(model_kwargs.get("evidential", True))
-    lambda_candidates = (
-        list(train_cfg["lambda_grid"]) if (evidential and tune_lambda) else [fixed_lambda]
+    head_mode = model_kwargs.get("head_mode") or (
+        "evidential" if model_kwargs.get("evidential", True) else "mse"
     )
+    if head_mode == "evidential" and tune_lambda:
+        lambda_candidates = list(lambda_grid_override or train_cfg["lambda_grid"])
+    else:
+        lambda_candidates = [fixed_lambda]
 
     best_model: EvKANAttn | None = None
     best_meta: dict[str, Any] = {}
@@ -233,6 +280,7 @@ def train_eval_evkan_fold(
 
     max_epochs = int(train_cfg["epochs_by_task"][task_name])
     batch_size = int(train_cfg["batch_size_by_task"][task_name])
+    min_epochs = int(train_cfg.get("min_epochs", 15))
 
     for lam_idx, lam in enumerate(lambda_candidates):
         model, run_meta = _train_single_run(
@@ -257,7 +305,8 @@ def train_eval_evkan_fold(
             max_epochs=max_epochs,
             batch_size=batch_size,
             patience=int(train_cfg["patience"]),
-            evidential=evidential,
+            head_mode=head_mode,
+            min_epochs=min_epochs,
         )
         lambda_history.append({"lambda": float(lam), **run_meta})
         if run_meta["val_score"] < best_sel_score:

@@ -49,4 +49,18 @@
   - `matbench_steels` fold 0: `152,420` params, peak VRAM `65.18 MiB`, `20.81s` (5-$\lambda$ search), selected $\lambda=0.01$, fold-0 test MAE `125.40` MPa / $R^2$ `0.6353`.
   - `matbench_expt_gap` fold 0: `152,420` params, peak VRAM `73.64 MiB`, `88.42s` (5-$\lambda$ search), selected $\lambda=0.001$, fold-0 test MAE `0.4271` eV / $R^2$ `0.5214`.
 - **Verification:** `pytest` passed (`52/52` tests, including output constraints, padding mask zero-attention & invariance, permutation invariance, exact `scipy` NLL match, $\sigma_y^2$ variance unscaling, 16-sample overfit on GPU, and ablation variant parity).
-- **Awaiting user approval before starting Phase 4 (Full 5-Fold × 3-Seed Evaluation, Ablations, UQ, OOD, Stress Tests & Interpretability).**
+
+## Phase 4 — Comprehensive Evaluation (Completed)
+
+- **Modules & configs:** [uncertainty.py](file:///home/PRIME1895/Ev-KAN/src/eval/uncertainty.py), [ensemble.py](file:///home/PRIME1895/Ev-KAN/src/models/ensemble.py), [ood_and_stress.py](file:///home/PRIME1895/Ev-KAN/src/eval/ood_and_stress.py), [interpretability.py](file:///home/PRIME1895/Ev-KAN/src/eval/interpretability.py), [plotting.py](file:///home/PRIME1895/Ev-KAN/src/eval/plotting.py), [run_eval.py](file:///home/PRIME1895/Ev-KAN/scripts/run_eval.py), [phase4_eval.json](file:///home/PRIME1895/Ev-KAN/configs/phase4_eval.json), [test_eval.py](file:///home/PRIME1895/Ev-KAN/tests/test_eval.py).
+- **3-Seed 5-Fold `EvKAN-Attn` (`152,420` params, saved in [eval_summary.json](file:///home/PRIME1895/Ev-KAN/results/eval/eval_summary.json)):**
+  - `matbench_steels`: MAE `110.47 ± 16.39` MPa (`seed 42`: `108.37 ± 15.74`), RMSE `162.45 ± 30.90` MPa, $R^2$ `0.695 ± 0.110`, Student-t NLL `6.481`, peak VRAM `66.46 MiB`. Beats `CrabNet Reimpl` (`136.74`) and `EWKAN-style` (`126.23`), closely trailing `Magpie XGBoost` (`104.93`).
+  - `matbench_expt_gap`: MAE `0.4303 ± 0.0329` eV (`seed 42` clipped MAE `0.4157` eV; metals `0.1828` eV vs non-metals `0.6806` eV), RMSE `0.9731 ± 0.0982` eV, $R^2$ `0.541 ± 0.081`, NLL `-0.390`, peak VRAM `74.93 MiB`. Beats `CrabNet Reimpl` (`0.4644`), `EWKAN-style` (`0.5562`), and `Magpie RF` (`0.4441`), while `Magpie XGBoost` leads in RMSE/`R²` (`0.796` / `0.693`).
+- **Ablations (seed 42, 5 folds):** Removing fraction encoding (`136.94` MPa / `0.4644` eV) or attention (`123.45` MPa / `0.4443` eV) consistently hurts accuracy; parameter-matched `MLP` (`153,284` params) matches overall accuracy (`107.68` MPa / `0.4243` eV), and pure `MSE` improves band-gap $R^2$ (`0.627` vs `0.564`) at the cost of losing UQ.
+- **UQ vs. 5-Member Deep Ensemble (`758,890` params):**
+  - `matbench_steels`: Deep Ensemble achieves lower MAE (`104.84` vs `110.47`), NLL (`6.318` vs `6.564`), and ECE (`0.037` vs `0.158`).
+  - `matbench_expt_gap`: `EvKAN-Attn` achieves much better MAE (`0.4303` vs `0.5832` eV), NLL (`-0.477` vs `+0.703`), and Student-t ECE (`0.083` vs `0.137`, 95% coverage `89.73%`), while the ensemble has tighter ranking (`AUSE 0.084` vs `0.244`, Spearman `0.840` vs `0.708`).
+- **OOD & Stress Tests (with Meinert et al. 2023 caveat):** Deep Ensemble raises $\sigma_{\text{epi}}$ reliably on all 4 OOD splits (`AUROC 0.680–0.795`); `EvKAN-Attn` raises $\sigma_{\text{epi}}$ on `Gap: Leave-Halides-Out` (`ratio 1.36, p=1.46e-6`) and `Steels: Leave-Cluster-Out` (`AUROC 0.661, p=4.74e-3`) but fails on `Gap: Leave-Te-Out` (`ratio 0.72, AUROC 0.478`), and label noise inflates both $\sigma_{\text{ale}}$ and $\sigma_{\text{epi}}$—empirically supporting Meinert et al. (2023). Subsampling (`20% -> 100%`) improves MAE and reduces $\sigma_{\text{epi}}$ on both tasks.
+- **Interpretability & Figures:** Saved 7 figures in `results/figures/` and spline JSONs (`results/eval/splines_*.json`).
+- **Verification:** `pytest` passed (`57/57` tests).
+- **Awaiting user approval before starting Phase 5 (Sustainability-Constrained Inverse Design).**

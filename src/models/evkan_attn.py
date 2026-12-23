@@ -157,7 +157,7 @@ class CompositionAttentionBlock(nn.Module):
 
 
 class EvidentialHead(nn.Module):
-    """Map pooled composition representation via KAN (or MLP) to NIG parameters."""
+    """Map pooled composition representation via KAN (or MLP) to NIG, Gaussian, or point head."""
 
     def __init__(
         self,
@@ -169,12 +169,19 @@ class EvidentialHead(nn.Module):
         base_activation: str = "silu",
         use_kan: bool = True,
         evidential: bool = True,
+        head_mode: str | None = None,
         eps: float = 1e-4,
     ) -> None:
         super().__init__()
-        self.evidential = evidential
+        if head_mode is None:
+            head_mode = "evidential" if evidential else "mse"
+        if head_mode not in ("evidential", "mse", "gaussian"):
+            raise ValueError(f"Unsupported head_mode {head_mode!r}")
+
+        self.head_mode = head_mode
+        self.evidential = head_mode == "evidential"
         self.eps = eps
-        out_dim = 4 if evidential else 1
+        out_dim = {"evidential": 4, "gaussian": 2, "mse": 1}[head_mode]
 
         if use_kan:
             self.head: nn.Module = KAN(
@@ -196,11 +203,18 @@ class EvidentialHead(nn.Module):
         self, pooled: torch.Tensor
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         raw = self.head(pooled)
-        if not self.evidential:
+        if self.head_mode == "mse":
             gamma = raw.squeeze(-1)
             zeros = torch.zeros_like(gamma)
             ones = torch.ones_like(gamma)
             return gamma, ones, ones + 1.0, zeros
+
+        if self.head_mode == "gaussian":
+            gamma = raw[:, 0]
+            var = F.softplus(raw[:, 1]) + self.eps
+            # Map Gaussian variance sigma^2 into beta/(alpha-1) with alpha=2, nu=1
+            ones = torch.ones_like(gamma)
+            return gamma, ones, ones + 1.0, var
 
         gamma = raw[:, 0]
         nu = F.softplus(raw[:, 1]) + self.eps
@@ -230,17 +244,21 @@ class EvKANAttn(nn.Module):
         use_kan: bool = True,
         use_fraction_encoding: bool = True,
         evidential: bool = True,
+        head_mode: str | None = None,
         eps: float = 1e-4,
         mat2vec_matrix: torch.Tensor | None = None,
     ) -> None:
         super().__init__()
+        if head_mode is None:
+            head_mode = "evidential" if evidential else "mse"
         self.d_model = d_model
         self.d_elem = d_elem
         self.d_frac = d_frac
         self.use_attention = use_attention
         self.use_kan = use_kan
         self.use_fraction_encoding = use_fraction_encoding
-        self.evidential = evidential
+        self.evidential = head_mode == "evidential"
+        self.head_mode = head_mode
 
         if mat2vec_matrix is None:
             mat2vec_matrix = load_mat2vec_matrix()
@@ -289,6 +307,7 @@ class EvKANAttn(nn.Module):
             base_activation=base_activation,
             use_kan=use_kan,
             evidential=evidential,
+            head_mode=head_mode,
             eps=eps,
         )
 
