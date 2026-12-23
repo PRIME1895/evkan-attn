@@ -1,0 +1,1802 @@
+{
+  "config": {
+    "phase": "phase5_inverse_design",
+    "seed": 42,
+    "surrogate_checkpoint_fold": 0,
+    "sustainability_weights": {
+      "hhi_reserve": 0.4,
+      "scarcity": 0.3,
+      "toxicity": 0.3
+    },
+    "steels": {
+      "default_mode": "maximize",
+      "target_strength_mpa": 2000.0,
+      "fe_min_fraction": 0.5,
+      "pop_size": 120,
+      "n_gen": 120,
+      "dedup_l1_tol": 0.02,
+      "max_exported": 60
+    },
+    "gap": {
+      "target_band_gap_ev": 1.34,
+      "min_elements": 2,
+      "max_elements": 4,
+      "max_stoich_count": 8,
+      "pop_size": 160,
+      "n_gen": 150,
+      "dedup_l1_tol": 0.02,
+      "max_exported": 60
+    }
+  },
+  "device": "cuda:0",
+  "elapsed_seconds": 24.68,
+  "steels_maximize": {
+    "n_pareto_exported": 43,
+    "n_in_training_data": 0,
+    "best_predicted_strength_mpa": 2456.14912,
+    "lowest_sustainability_score": 0.07696,
+    "top_5": [
+      {
+        "rank": 1,
+        "formula": "Al0.0291Si0.0801Ti0.0193V0.0038Cr0.0113Mn0.0004Fe0.6516Co0.092Ni0.0984Mo0.0141",
+        "normalized_formula": "Al0.0291Si0.0801Ti0.0193V0.0038Cr0.0113Mn0.0004Fe0.6516Co0.092Ni0.0984Mo0.0141",
+        "reduced_formula": "Ti0.01927Mn0.00042Al0.02915V0.00376Cr0.01126Fe0.65155Co0.09196Si0.08014Ni0.09839Mo0.0141",
+        "predicted_value": 2456.14912,
+        "raw_predicted_value": 2456.14912,
+        "aleatoric_std": 37.68775,
+        "epistemic_std": 30.42545,
+        "target_error": -2456.14912,
+        "sustainability_score": 0.13437,
+        "missing_sustainability_fields": [],
+        "n_elements": 10,
+        "elements": [
+          {
+            "symbol": "Al",
+            "fraction": 0.029148,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.080137,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ti",
+            "fraction": 0.019271,
+            "element_score": 0.113169,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "V",
+            "fraction": 0.00376,
+            "element_score": 0.378197,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Cr",
+            "fraction": 0.011262,
+            "element_score": 0.408012,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mn",
+            "fraction": 0.000424,
+            "element_score": 0.141085,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Fe",
+            "fraction": 0.651553,
+            "element_score": 0.079488,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Co",
+            "fraction": 0.091955,
+            "element_score": 0.367719,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ni",
+            "fraction": 0.098394,
+            "element_score": 0.306181,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.014096,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Fe0.661C0.000475Mn0.000520Si0.00102Cr0.000110Ni0.170Mo0.0247V0.000112Nb0.0000615Co0.111Al0.0131Ti0.0177",
+        "l1_distance_to_nearest_train": 0.11153,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_steels",
+        "objective_mode": "maximize"
+      },
+      {
+        "rank": 2,
+        "formula": "C0.0149Al0.0198Si0.085Ti0.0169V0.0041Cr0.0003Mn0.0002Fe0.6498Co0.0905Ni0.0993Mo0.0191",
+        "normalized_formula": "C0.0149Al0.0198Si0.085Ti0.0169V0.0041Cr0.0003Mn0.0002Fe0.6498Co0.0905Ni0.0993Mo0.0191",
+        "reduced_formula": "Ti0.01688Mn0.00022Al0.01981V0.00407Cr0.00035Fe0.64982Co0.09045Si0.08503Ni0.09935Mo0.01912C0.01489",
+        "predicted_value": 2448.98884,
+        "raw_predicted_value": 2448.98884,
+        "aleatoric_std": 40.22246,
+        "epistemic_std": 32.71134,
+        "target_error": -2448.98884,
+        "sustainability_score": 0.13238,
+        "missing_sustainability_fields": [],
+        "n_elements": 11,
+        "elements": [
+          {
+            "symbol": "C",
+            "fraction": 0.014894,
+            "element_score": 0.106491,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Al",
+            "fraction": 0.019812,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.085033,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ti",
+            "fraction": 0.01688,
+            "element_score": 0.113169,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "V",
+            "fraction": 0.004067,
+            "element_score": 0.378197,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Cr",
+            "fraction": 0.000347,
+            "element_score": 0.408012,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mn",
+            "fraction": 0.000225,
+            "element_score": 0.141085,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Fe",
+            "fraction": 0.649818,
+            "element_score": 0.079488,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Co",
+            "fraction": 0.090453,
+            "element_score": 0.367719,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ni",
+            "fraction": 0.099348,
+            "element_score": 0.306181,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.019122,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Fe0.661C0.000475Mn0.000520Si0.00102Cr0.000110Ni0.170Mo0.0247V0.000112Nb0.0000615Co0.111Al0.0131Ti0.0177",
+        "l1_distance_to_nearest_train": 0.10933,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_steels",
+        "objective_mode": "maximize"
+      },
+      {
+        "rank": 3,
+        "formula": "C0.0153Al0.0293Si0.0886Ti0.0274Cr0.0003Mn0.0259Fe0.6395Co0.0645Ni0.1068Nb0.0019Mo0.0004",
+        "normalized_formula": "C0.0153Al0.0293Si0.0886Ti0.0274Cr0.0003Mn0.0259Fe0.6395Co0.0645Ni0.1068Nb0.0019Mo0.0004",
+        "reduced_formula": "Ti0.02744Mn0.02592Nb0.00189Al0.02933Cr0.00034Fe0.63951Co0.06448Si0.08863Ni0.10676Mo0.00037C0.01534",
+        "predicted_value": 2429.43082,
+        "raw_predicted_value": 2429.43082,
+        "aleatoric_std": 43.68252,
+        "epistemic_std": 37.55639,
+        "target_error": -2429.43082,
+        "sustainability_score": 0.12249,
+        "missing_sustainability_fields": [],
+        "n_elements": 11,
+        "elements": [
+          {
+            "symbol": "C",
+            "fraction": 0.015339,
+            "element_score": 0.106491,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Al",
+            "fraction": 0.029325,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.088631,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ti",
+            "fraction": 0.027437,
+            "element_score": 0.113169,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Cr",
+            "fraction": 0.000336,
+            "element_score": 0.408012,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mn",
+            "fraction": 0.025918,
+            "element_score": 0.141085,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Fe",
+            "fraction": 0.639506,
+            "element_score": 0.079488,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Co",
+            "fraction": 0.064483,
+            "element_score": 0.367719,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ni",
+            "fraction": 0.106757,
+            "element_score": 0.306181,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Nb",
+            "fraction": 0.001894,
+            "element_score": 0.437426,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.000373,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Fe0.725C0.0155Mn0.000677Si0.0899Cr0.000102Ni0.167Mo0.000111V0.000104Nb0.0000572Co0.0000902Al0.000591",
+        "l1_distance_to_nearest_train": 0.14814,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_steels",
+        "objective_mode": "maximize"
+      },
+      {
+        "rank": 4,
+        "formula": "C0.0166Al0.0297Si0.0894Ti0.027V0.0154Cr0.0114Mn0.0271Fe0.6581Co0.0158Ni0.1061Nb0.0022Mo0.0007W0.0004",
+        "normalized_formula": "C0.0166Al0.0297Si0.0894Ti0.027V0.0154Cr0.0114Mn0.0271Fe0.6581Co0.0158Ni0.1061Nb0.0022Mo0.0007W0.0004",
+        "reduced_formula": "Ti0.02701Mn0.0271Nb0.00219Al0.02973V0.01538Cr0.01144Fe0.65815Co0.01578Si0.08941Ni0.10613Mo0.00073W0.00041C0.01656",
+        "predicted_value": 2375.49219,
+        "raw_predicted_value": 2375.49219,
+        "aleatoric_std": 51.21211,
+        "epistemic_std": 46.78791,
+        "target_error": -2375.49226,
+        "sustainability_score": 0.11691,
+        "missing_sustainability_fields": [],
+        "n_elements": 13,
+        "elements": [
+          {
+            "symbol": "C",
+            "fraction": 0.016556,
+            "element_score": 0.106491,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Al",
+            "fraction": 0.029729,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.089407,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ti",
+            "fraction": 0.027009,
+            "element_score": 0.113169,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "V",
+            "fraction": 0.015375,
+            "element_score": 0.378197,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Cr",
+            "fraction": 0.011437,
+            "element_score": 0.408012,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mn",
+            "fraction": 0.0271,
+            "element_score": 0.141085,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Fe",
+            "fraction": 0.65815,
+            "element_score": 0.079488,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Co",
+            "fraction": 0.015783,
+            "element_score": 0.367719,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ni",
+            "fraction": 0.106126,
+            "element_score": 0.306181,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Nb",
+            "fraction": 0.002186,
+            "element_score": 0.437426,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.000732,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "W",
+            "fraction": 0.000412,
+            "element_score": 0.315183,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Fe0.725C0.0155Mn0.000677Si0.0899Cr0.000102Ni0.167Mo0.000111V0.000104Nb0.0000572Co0.0000902Al0.000591",
+        "l1_distance_to_nearest_train": 0.12907,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_steels",
+        "objective_mode": "maximize"
+      },
+      {
+        "rank": 5,
+        "formula": "C0.0191N0.0008Al0.0319Si0.0876Ti0.0285V0.0123Cr0.0112Mn0.0299Fe0.6612Co0.0088Ni0.1Mo0.0037W0.0051",
+        "normalized_formula": "C0.0191N0.0008Al0.0319Si0.0876Ti0.0285V0.0123Cr0.0112Mn0.0299Fe0.6612Co0.0088Ni0.1Mo0.0037W0.0051",
+        "reduced_formula": "Ti0.0285Mn0.02989Al0.03187V0.01231Cr0.01119Fe0.66116Co0.00883Si0.08763Ni0.09998Mo0.00368W0.00505C0.01913N0.00078",
+        "predicted_value": 2316.94477,
+        "raw_predicted_value": 2316.94477,
+        "aleatoric_std": 65.58235,
+        "epistemic_std": 63.23547,
+        "target_error": -2316.94477,
+        "sustainability_score": 0.11399,
+        "missing_sustainability_fields": [],
+        "n_elements": 13,
+        "elements": [
+          {
+            "symbol": "C",
+            "fraction": 0.019128,
+            "element_score": 0.106491,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "N",
+            "fraction": 0.00078,
+            "element_score": 0.132784,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Al",
+            "fraction": 0.03187,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.087629,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ti",
+            "fraction": 0.028504,
+            "element_score": 0.113169,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "V",
+            "fraction": 0.012308,
+            "element_score": 0.378197,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Cr",
+            "fraction": 0.011189,
+            "element_score": 0.408012,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mn",
+            "fraction": 0.029885,
+            "element_score": 0.141085,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Fe",
+            "fraction": 0.661164,
+            "element_score": 0.079488,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Co",
+            "fraction": 0.008825,
+            "element_score": 0.367719,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ni",
+            "fraction": 0.099983,
+            "element_score": 0.306181,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.003685,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "W",
+            "fraction": 0.005052,
+            "element_score": 0.315183,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Fe0.725C0.0155Mn0.000677Si0.0899Cr0.000102Ni0.167Mo0.000111V0.000104Nb0.0000572Co0.0000902Al0.000591",
+        "l1_distance_to_nearest_train": 0.13403,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_steels",
+        "objective_mode": "maximize"
+      }
+    ]
+  },
+  "steels_target": {
+    "n_pareto_exported": 60,
+    "n_in_training_data": 0,
+    "lowest_target_error_mpa": 0.01345,
+    "top_5": [
+      {
+        "rank": 1,
+        "formula": "C0.0005N0.0005Al0.0129Si0.0851Ti0.0168V0.0202Cr0.0988Mn0.0067Fe0.6224Co0.0225Ni0.1059Nb0.0008Mo0.0068W0.0005",
+        "normalized_formula": "C0.0005N0.0005Al0.0129Si0.0851Ti0.0168V0.0202Cr0.0988Mn0.0067Fe0.6224Co0.0225Ni0.1059Nb0.0008Mo0.0068W0.0005",
+        "reduced_formula": "Ti0.01676Mn0.00665Nb0.00079Al0.01286V0.02022Cr0.09875Fe0.62236Co0.02247Si0.08506Ni0.10592Mo0.00675W0.00047C0.00047N0.00047",
+        "predicted_value": 1999.98655,
+        "raw_predicted_value": 1999.98655,
+        "aleatoric_std": 75.4416,
+        "epistemic_std": 84.80586,
+        "target_error": 0.01345,
+        "sustainability_score": 0.14857,
+        "missing_sustainability_fields": [],
+        "n_elements": 14,
+        "elements": [
+          {
+            "symbol": "C",
+            "fraction": 0.00047,
+            "element_score": 0.106491,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "N",
+            "fraction": 0.00047,
+            "element_score": 0.132784,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Al",
+            "fraction": 0.012857,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.085061,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ti",
+            "fraction": 0.016763,
+            "element_score": 0.113169,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "V",
+            "fraction": 0.020221,
+            "element_score": 0.378197,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Cr",
+            "fraction": 0.098751,
+            "element_score": 0.408012,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mn",
+            "fraction": 0.006654,
+            "element_score": 0.141085,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Fe",
+            "fraction": 0.622362,
+            "element_score": 0.079488,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Co",
+            "fraction": 0.022467,
+            "element_score": 0.367719,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ni",
+            "fraction": 0.105917,
+            "element_score": 0.306181,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Nb",
+            "fraction": 0.000786,
+            "element_score": 0.437426,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.006752,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "W",
+            "fraction": 0.00047,
+            "element_score": 0.315183,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Fe0.686C0.000466Mn0.000102Si0.000199Cr0.0951Ni0.103Mo0.00694V0.00450Nb0.0000602Co0.0877Al0.00892Ti0.00666",
+        "l1_distance_to_nearest_train": 0.12933,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_steels",
+        "objective_mode": "target"
+      },
+      {
+        "rank": 2,
+        "formula": "C0.0025N0.006Al0.0261Si0.09Ti0.0222V0.0435Cr0.002Mn0.0221Fe0.6499Co0.0228Ni0.0894Nb0.0019Mo0.002W0.0195",
+        "normalized_formula": "C0.0025N0.006Al0.0261Si0.09Ti0.0222V0.0435Cr0.002Mn0.0221Fe0.6499Co0.0228Ni0.0894Nb0.0019Mo0.002W0.0195",
+        "reduced_formula": "Ti0.02216Mn0.02211Nb0.00195Al0.02613V0.04349Cr0.00201Fe0.64989Co0.02283Si0.08998Ni0.08942Mo0.00202W0.01949C0.00252N0.00601",
+        "predicted_value": 1999.98662,
+        "raw_predicted_value": 1999.98662,
+        "aleatoric_std": 142.77628,
+        "epistemic_std": 169.35316,
+        "target_error": 0.01345,
+        "sustainability_score": 0.12475,
+        "missing_sustainability_fields": [],
+        "n_elements": 14,
+        "elements": [
+          {
+            "symbol": "C",
+            "fraction": 0.002516,
+            "element_score": 0.106491,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "N",
+            "fraction": 0.006013,
+            "element_score": 0.132784,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Al",
+            "fraction": 0.026127,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.089978,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ti",
+            "fraction": 0.022164,
+            "element_score": 0.113169,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "V",
+            "fraction": 0.043488,
+            "element_score": 0.378197,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Cr",
+            "fraction": 0.002011,
+            "element_score": 0.408012,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mn",
+            "fraction": 0.022113,
+            "element_score": 0.141085,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Fe",
+            "fraction": 0.649892,
+            "element_score": 0.079488,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Co",
+            "fraction": 0.022825,
+            "element_score": 0.367719,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ni",
+            "fraction": 0.089417,
+            "element_score": 0.306181,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Nb",
+            "fraction": 0.001948,
+            "element_score": 0.437426,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.00202,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "W",
+            "fraction": 0.019488,
+            "element_score": 0.315183,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Fe0.725C0.0155Mn0.000677Si0.0899Cr0.000102Ni0.167Mo0.000111V0.000104Nb0.0000572Co0.0000902Al0.000591",
+        "l1_distance_to_nearest_train": 0.16646,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_steels",
+        "objective_mode": "target"
+      },
+      {
+        "rank": 3,
+        "formula": "C0.0201N0.006Al0.0376Si0.09Ti0.0295V0.0418Cr0.0185Mn0.0186Fe0.6543Co0.0186Ni0.0235Nb0.0047Mo0.0185W0.0183",
+        "normalized_formula": "C0.0201N0.006Al0.0376Si0.09Ti0.0295V0.0418Cr0.0185Mn0.0186Fe0.6543Co0.0186Ni0.0235Nb0.0047Mo0.0185W0.0183",
+        "reduced_formula": "Ti0.02951Mn0.0186Nb0.00473Al0.03761V0.04176Cr0.01851Fe0.65426Co0.01861Si0.08998Ni0.02349Mo0.01852W0.0183C0.02011N0.00601",
+        "predicted_value": 2000.29177,
+        "raw_predicted_value": 2000.29177,
+        "aleatoric_std": 118.6419,
+        "epistemic_std": 139.63455,
+        "target_error": 0.29177,
+        "sustainability_score": 0.11904,
+        "missing_sustainability_fields": [],
+        "n_elements": 14,
+        "elements": [
+          {
+            "symbol": "C",
+            "fraction": 0.020106,
+            "element_score": 0.106491,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "N",
+            "fraction": 0.006013,
+            "element_score": 0.132784,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Al",
+            "fraction": 0.037614,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.089978,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ti",
+            "fraction": 0.029509,
+            "element_score": 0.113169,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "V",
+            "fraction": 0.041761,
+            "element_score": 0.378197,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Cr",
+            "fraction": 0.018512,
+            "element_score": 0.408012,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mn",
+            "fraction": 0.018603,
+            "element_score": 0.141085,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Fe",
+            "fraction": 0.65426,
+            "element_score": 0.079488,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Co",
+            "fraction": 0.018605,
+            "element_score": 0.367719,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ni",
+            "fraction": 0.023487,
+            "element_score": 0.306181,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Nb",
+            "fraction": 0.004731,
+            "element_score": 0.437426,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.018524,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "W",
+            "fraction": 0.018297,
+            "element_score": 0.315183,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Fe0.725C0.0155Mn0.000677Si0.0899Cr0.000102Ni0.167Mo0.000111V0.000104Nb0.0000572Co0.0000902Al0.000591",
+        "l1_distance_to_nearest_train": 0.21503,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_steels",
+        "objective_mode": "target"
+      },
+      {
+        "rank": 4,
+        "formula": "C0.0189N0.0048Al0.0364Si0.0888Ti0.0283V0.0205Cr0.0171Mn0.0066Fe0.6283Co0.0378Ni0.098Nb0.0033Mo0.0109",
+        "normalized_formula": "C0.0189N0.0048Al0.0364Si0.0888Ti0.0283V0.0205Cr0.0171Mn0.0066Fe0.6283Co0.0378Ni0.098Nb0.0033Mo0.0109",
+        "reduced_formula": "Ti0.0283Mn0.00665Nb0.00329Al0.03644V0.02055Cr0.01714Fe0.62834Co0.0378Si0.08881Ni0.098Mo0.0109C0.01894N0.00484",
+        "predicted_value": 2000.39433,
+        "raw_predicted_value": 2000.39433,
+        "aleatoric_std": 108.67216,
+        "epistemic_std": 125.53293,
+        "target_error": 0.39426,
+        "sustainability_score": 0.12693,
+        "missing_sustainability_fields": [],
+        "n_elements": 13,
+        "elements": [
+          {
+            "symbol": "C",
+            "fraction": 0.018937,
+            "element_score": 0.106491,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "N",
+            "fraction": 0.004844,
+            "element_score": 0.132784,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Al",
+            "fraction": 0.036445,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.088809,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ti",
+            "fraction": 0.028304,
+            "element_score": 0.113169,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "V",
+            "fraction": 0.020548,
+            "element_score": 0.378197,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Cr",
+            "fraction": 0.017138,
+            "element_score": 0.408012,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mn",
+            "fraction": 0.006645,
+            "element_score": 0.141085,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Fe",
+            "fraction": 0.62834,
+            "element_score": 0.079488,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Co",
+            "fraction": 0.037801,
+            "element_score": 0.367719,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ni",
+            "fraction": 0.098001,
+            "element_score": 0.306181,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Nb",
+            "fraction": 0.003289,
+            "element_score": 0.437426,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.010899,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Fe0.725C0.0155Mn0.000677Si0.0899Cr0.000102Ni0.167Mo0.000111V0.000104Nb0.0000572Co0.0000902Al0.000591",
+        "l1_distance_to_nearest_train": 0.1676,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_steels",
+        "objective_mode": "target"
+      },
+      {
+        "rank": 5,
+        "formula": "C0.0158N0.0017Al0.0334Si0.0863Ti0.0252V0.0175Cr0.01Mn0.0038Fe0.6721Co0.0374Ni0.0949Nb0.0006Mo0.0007W0.0006",
+        "normalized_formula": "C0.0158N0.0017Al0.0334Si0.0863Ti0.0252V0.0175Cr0.01Mn0.0038Fe0.6721Co0.0374Ni0.0949Nb0.0006Mo0.0007W0.0006",
+        "reduced_formula": "Ti0.02522Mn0.0038Nb0.00056Al0.03336V0.01747Cr0.01Fe0.67213Co0.03737Si0.08629Ni0.09492Mo0.00074W0.00056C0.01583N0.00174",
+        "predicted_value": 2001.24273,
+        "raw_predicted_value": 2001.24273,
+        "aleatoric_std": 104.22417,
+        "epistemic_std": 121.73197,
+        "target_error": 1.24273,
+        "sustainability_score": 0.11881,
+        "missing_sustainability_fields": [],
+        "n_elements": 14,
+        "elements": [
+          {
+            "symbol": "C",
+            "fraction": 0.015833,
+            "element_score": 0.106491,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "N",
+            "fraction": 0.001745,
+            "element_score": 0.132784,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Al",
+            "fraction": 0.033364,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.086292,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ti",
+            "fraction": 0.025223,
+            "element_score": 0.113169,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "V",
+            "fraction": 0.017473,
+            "element_score": 0.378197,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Cr",
+            "fraction": 0.009996,
+            "element_score": 0.408012,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mn",
+            "fraction": 0.003799,
+            "element_score": 0.141085,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Fe",
+            "fraction": 0.672126,
+            "element_score": 0.079488,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Co",
+            "fraction": 0.037374,
+            "element_score": 0.367719,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ni",
+            "fraction": 0.09492,
+            "element_score": 0.306181,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "moderate",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Nb",
+            "fraction": 0.000557,
+            "element_score": 0.437426,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.000741,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "W",
+            "fraction": 0.000557,
+            "element_score": 0.315183,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Fe0.725C0.0155Mn0.000677Si0.0899Cr0.000102Ni0.167Mo0.000111V0.000104Nb0.0000572Co0.0000902Al0.000591",
+        "l1_distance_to_nearest_train": 0.12941,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_steels",
+        "objective_mode": "target"
+      }
+    ]
+  },
+  "gap_target_1_34_ev": {
+    "n_feasible_population": 160,
+    "n_population": 160,
+    "n_pareto_exported": 60,
+    "n_in_training_data": 0,
+    "lowest_target_error_ev": 0.00038,
+    "lowest_sustainability_score": 0.02809,
+    "top_10": [
+      {
+        "rank": 1,
+        "formula": "Sb4MoN4",
+        "normalized_formula": "N0.4444Mo0.1111Sb0.4444",
+        "reduced_formula": "Sb4MoN4",
+        "predicted_value": 1.34038,
+        "raw_predicted_value": 1.34038,
+        "aleatoric_std": 0.58811,
+        "epistemic_std": 0.43991,
+        "target_error": 0.00038,
+        "sustainability_score": 0.36504,
+        "missing_sustainability_fields": [],
+        "n_elements": 3,
+        "elements": [
+          {
+            "symbol": "N",
+            "fraction": 0.444444,
+            "element_score": 0.132784,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.111111,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Sb",
+            "fraction": 0.444444,
+            "element_score": 0.599653,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "high",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Ga1.001Sb0.999Se0.003",
+        "l1_distance_to_nearest_train": 0.55556,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_expt_gap",
+        "objective_mode": "target",
+        "charge_neutral": true,
+        "neutrality_check": "smact:{'N': -5, 'Mo': 4, 'Sb': 4}"
+      },
+      {
+        "rank": 2,
+        "formula": "Cs4MoN4",
+        "normalized_formula": "N0.4444Mo0.1111Cs0.4444",
+        "reduced_formula": "Cs4MoN4",
+        "predicted_value": 1.34187,
+        "raw_predicted_value": 1.34187,
+        "aleatoric_std": 0.7601,
+        "epistemic_std": 0.56543,
+        "target_error": 0.00187,
+        "sustainability_score": 0.26449,
+        "missing_sustainability_fields": [],
+        "n_elements": 3,
+        "elements": [
+          {
+            "symbol": "N",
+            "fraction": 0.444444,
+            "element_score": 0.132784,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Mo",
+            "fraction": 0.111111,
+            "element_score": 0.355639,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Cs",
+            "fraction": 0.444444,
+            "element_score": 0.373403,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Ce15B8N25",
+        "l1_distance_to_nearest_train": 0.55556,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_expt_gap",
+        "objective_mode": "target",
+        "charge_neutral": true,
+        "neutrality_check": "smact:{'N': -2, 'Mo': 4, 'Cs': 1}"
+      },
+      {
+        "rank": 3,
+        "formula": "Ga4SbS2",
+        "normalized_formula": "S0.2857Ga0.5714Sb0.1429",
+        "reduced_formula": "Ga4SbS2",
+        "predicted_value": 1.34294,
+        "raw_predicted_value": 1.34294,
+        "aleatoric_std": 0.33495,
+        "epistemic_std": 0.26266,
+        "target_error": 0.00294,
+        "sustainability_score": 0.24259,
+        "missing_sustainability_fields": [],
+        "n_elements": 3,
+        "elements": [
+          {
+            "symbol": "S",
+            "fraction": 0.285714,
+            "element_score": 0.171681,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ga",
+            "fraction": 0.571429,
+            "element_score": 0.188784,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Sb",
+            "fraction": 0.142857,
+            "element_score": 0.599653,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "high",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Ga2S3",
+        "l1_distance_to_nearest_train": 0.31429,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_expt_gap",
+        "objective_mode": "target",
+        "charge_neutral": true,
+        "neutrality_check": "smact:{'S': -1, 'Ga': 1, 'Sb': -2}"
+      },
+      {
+        "rank": 4,
+        "formula": "CaAlIn3O",
+        "normalized_formula": "O0.1667Al0.1667Ca0.1667In0.5",
+        "reduced_formula": "CaAlIn3O",
+        "predicted_value": 1.33681,
+        "raw_predicted_value": 1.33681,
+        "aleatoric_std": 0.85043,
+        "epistemic_std": 0.69646,
+        "target_error": 0.00319,
+        "sustainability_score": 0.14827,
+        "missing_sustainability_fields": [],
+        "n_elements": 4,
+        "elements": [
+          {
+            "symbol": "O",
+            "fraction": 0.166667,
+            "element_score": 0.02,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Al",
+            "fraction": 0.166667,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ca",
+            "fraction": 0.166667,
+            "element_score": 0.086895,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "In",
+            "fraction": 0.5,
+            "element_score": 0.241161,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "CaIn2Ir",
+        "l1_distance_to_nearest_train": 0.33333,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_expt_gap",
+        "objective_mode": "target",
+        "charge_neutral": true,
+        "neutrality_check": "smact:{'O': -2, 'Al': 3, 'Ca': 2, 'In': -1}"
+      },
+      {
+        "rank": 5,
+        "formula": "NdGaH3F",
+        "normalized_formula": "H0.5F0.1667Ga0.1667Nd0.1667",
+        "reduced_formula": "NdGaH3F",
+        "predicted_value": 1.33663,
+        "raw_predicted_value": 1.33663,
+        "aleatoric_std": 0.92071,
+        "epistemic_std": 0.77905,
+        "target_error": 0.00337,
+        "sustainability_score": 0.14585,
+        "missing_sustainability_fields": [
+          "hhi_reserve"
+        ],
+        "n_elements": 4,
+        "elements": [
+          {
+            "symbol": "H",
+            "fraction": 0.5,
+            "element_score": 0.107923,
+            "supply_risk_tier": "unknown",
+            "toxicity_flag": "low",
+            "missing_fields": [
+              "hhi_reserve"
+            ]
+          },
+          {
+            "symbol": "F",
+            "fraction": 0.166667,
+            "element_score": 0.134501,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ga",
+            "fraction": 0.166667,
+            "element_score": 0.188784,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Nd",
+            "fraction": 0.166667,
+            "element_score": 0.228057,
+            "supply_risk_tier": "high",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "H2Se",
+        "l1_distance_to_nearest_train": 0.5,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_expt_gap",
+        "objective_mode": "target",
+        "charge_neutral": true,
+        "neutrality_check": "smact:{'H': -1, 'F': -1, 'Ga': 1, 'Nd': 3}"
+      },
+      {
+        "rank": 6,
+        "formula": "Mg2GaSi",
+        "normalized_formula": "Mg0.5Si0.25Ga0.25",
+        "reduced_formula": "Mg2GaSi",
+        "predicted_value": 1.33593,
+        "raw_predicted_value": 1.33593,
+        "aleatoric_std": 0.98889,
+        "epistemic_std": 0.79959,
+        "target_error": 0.00407,
+        "sustainability_score": 0.08524,
+        "missing_sustainability_fields": [],
+        "n_elements": 3,
+        "elements": [
+          {
+            "symbol": "Mg",
+            "fraction": 0.5,
+            "element_score": 0.053343,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.25,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ga",
+            "fraction": 0.25,
+            "element_score": 0.188784,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Mg2Ga",
+        "l1_distance_to_nearest_train": 0.25,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_expt_gap",
+        "objective_mode": "target",
+        "charge_neutral": true,
+        "neutrality_check": "smact:{'Mg': 2, 'Si': -1, 'Ga': -3}"
+      },
+      {
+        "rank": 7,
+        "formula": "Al2GaSi3",
+        "normalized_formula": "Al0.3333Si0.5Ga0.1667",
+        "reduced_formula": "Al2GaSi3",
+        "predicted_value": 1.33583,
+        "raw_predicted_value": 1.33583,
+        "aleatoric_std": 0.63522,
+        "epistemic_std": 0.49202,
+        "target_error": 0.00417,
+        "sustainability_score": 0.07396,
+        "missing_sustainability_fields": [],
+        "n_elements": 3,
+        "elements": [
+          {
+            "symbol": "Al",
+            "fraction": 0.333333,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.5,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ga",
+            "fraction": 0.166667,
+            "element_score": 0.188784,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Pr3(Al2Si3)2",
+        "l1_distance_to_nearest_train": 0.23077,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_expt_gap",
+        "objective_mode": "target",
+        "charge_neutral": true,
+        "neutrality_check": "smact:{'Al': 3, 'Si': -3, 'Ga': 3}"
+      },
+      {
+        "rank": 8,
+        "formula": "NaCa2Ga2Si3",
+        "normalized_formula": "Na0.125Si0.375Ca0.25Ga0.25",
+        "reduced_formula": "NaCa2Ga2Si3",
+        "predicted_value": 1.33429,
+        "raw_predicted_value": 1.33429,
+        "aleatoric_std": 0.46941,
+        "epistemic_std": 0.343,
+        "target_error": 0.00571,
+        "sustainability_score": 0.09263,
+        "missing_sustainability_fields": [],
+        "n_elements": 4,
+        "elements": [
+          {
+            "symbol": "Na",
+            "fraction": 0.125,
+            "element_score": 0.0532,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.375,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ca",
+            "fraction": 0.25,
+            "element_score": 0.086895,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ga",
+            "fraction": 0.25,
+            "element_score": 0.188784,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Ca2Si",
+        "l1_distance_to_nearest_train": 0.41667,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_expt_gap",
+        "objective_mode": "target",
+        "charge_neutral": true,
+        "neutrality_check": "smact:{'Na': 1, 'Si': -3, 'Ca': 2, 'Ga': 2}"
+      },
+      {
+        "rank": 9,
+        "formula": "Al3Si2O5",
+        "normalized_formula": "O0.5Al0.3Si0.2",
+        "reduced_formula": "Al3Si2O5",
+        "predicted_value": 1.34655,
+        "raw_predicted_value": 1.34655,
+        "aleatoric_std": 1.3434,
+        "epistemic_std": 1.06044,
+        "target_error": 0.00655,
+        "sustainability_score": 0.03687,
+        "missing_sustainability_fields": [],
+        "n_elements": 3,
+        "elements": [
+          {
+            "symbol": "O",
+            "fraction": 0.5,
+            "element_score": 0.02,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Al",
+            "fraction": 0.3,
+            "element_score": 0.059247,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Si",
+            "fraction": 0.2,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "LaAl12O19",
+        "l1_distance_to_nearest_train": 0.2,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_expt_gap",
+        "objective_mode": "target",
+        "charge_neutral": true,
+        "neutrality_check": "smact:{'O': -1, 'Al': 3, 'Si': -2}"
+      },
+      {
+        "rank": 10,
+        "formula": "Ga2Si4Sn",
+        "normalized_formula": "Si0.5714Ga0.2857Sn0.1429",
+        "reduced_formula": "Ga2Si4Sn",
+        "predicted_value": 1.32867,
+        "raw_predicted_value": 1.32867,
+        "aleatoric_std": 0.36895,
+        "epistemic_std": 0.27595,
+        "target_error": 0.01133,
+        "sustainability_score": 0.10856,
+        "missing_sustainability_fields": [],
+        "n_elements": 3,
+        "elements": [
+          {
+            "symbol": "Si",
+            "fraction": 0.571429,
+            "element_score": 0.04549,
+            "supply_risk_tier": "low",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Ga",
+            "fraction": 0.285714,
+            "element_score": 0.188784,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          },
+          {
+            "symbol": "Sn",
+            "fraction": 0.142857,
+            "element_score": 0.200371,
+            "supply_risk_tier": "moderate",
+            "toxicity_flag": "low",
+            "missing_fields": []
+          }
+        ],
+        "in_training_data": false,
+        "closest_training_formula": "Ba4Ga5Si18",
+        "l1_distance_to_nearest_train": 0.24339,
+        "validation_status": "computational, not experimentally validated",
+        "task": "matbench_expt_gap",
+        "objective_mode": "target",
+        "charge_neutral": true,
+        "neutrality_check": "smact:{'Si': -1, 'Ga': 3, 'Sn': -2}"
+      }
+    ]
+  }
+}

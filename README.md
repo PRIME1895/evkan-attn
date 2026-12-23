@@ -36,7 +36,9 @@ python3.12 -m venv .venv
 CUBLAS_WORKSPACE_CONFIG=:4096:8 .venv/bin/python -m src.train.run_baselines
 CUBLAS_WORKSPACE_CONFIG=:4096:8 .venv/bin/python -m scripts.profile_evkan_phase3
 CUBLAS_WORKSPACE_CONFIG=:4096:8 .venv/bin/python -m scripts.run_eval --stage all
-.venv/bin/pytest
+.venv/bin/python -m scripts.build_elements_db
+CUBLAS_WORKSPACE_CONFIG=:4096:8 .venv/bin/python -m scripts.run_design
+CUBLAS_WORKSPACE_CONFIG=:4096:8 .venv/bin/pytest
 ```
 
-*(Inverse design and web workbench launch commands will be added as Phases 5–7 are completed.)*
+*(Web workbench launch command will be added in Phase 6.)*

@@ -151,6 +151,39 @@ Running notes explaining every module, engineering decision, mathematical formul
 5. **Q: Did your OOD and noise-injection experiments support or challenge Deep Evidential Regression's epistemic/aleatoric disentanglement?**
    - **A:** They empirically confirmed **Meinert et al. (2023)**'s nuance! While single-pass `EvKAN-Attn` gave strong in-distribution error correlation on `matbench_expt_gap` (Spearman $\rho = 0.708$) and increased $\sigma_{\text{epi}}$ on `Gap: Leave-Halides-Out` (ratio `1.36`, $p = 1.46 \times 10^{-6}$) and `Steels: Leave-Cluster-Out` (AUROC `0.661`, $p = 4.74 \times 10^{-3}$), it failed to elevate $\sigma_{\text{epi}}$ on `Gap: Leave-Te-Out` (ratio `0.72`, AUROC `0.478`) because `Mat2Vec` smoothly relates unseen `Te` to `Se`/`S`, and injected label noise increased *both* $\sigma_{\text{ale}}$ and $\sigma_{\text{epi}}$. In contrast, the `5x` Deep Ensemble raised $\sigma_{\text{epi}}$ reliably on all 4 OOD splits (AUROC `0.68–0.80`), though at `5x` cost and worse MAE on `expt_gap` (`0.583` vs `0.430` eV). We report these strengths and limitations transparently.
 
+---
+
+## Phase 5: Sustainability-Constrained Inverse Design (`src/design/`, `scripts/build_elements_db.py`, `scripts/run_design.py`)
+
+### 1. Element Sustainability Database & Scoring (`scripts/build_elements_db.py`, `src/design/sustainability.py`)
+- **What it does:** Generates `data/elements.json` for all `118` elements recording SMACT supply concentration (`HHI_reserve`), SMACT `crustal_abundance_ppm`, curated environmental/toxicity tier (`low`, `moderate`, `high`), explicit missing-value flags (`missing_hhi_reserve=41`, `missing_crustal_abundance=32`), normalization formulas, and supply-risk tiers (`low`, `moderate`, `high`, `unknown`). `score_composition()` computes $S(\mathbf{x}) = \sum_i f_i S(e_i)$ using runtime-adjustable weights $(w_{\text{hhi}}, w_{\text{scarcity}}, w_{\text{tox}})$ (default `0.4 / 0.3 / 0.3`), renormalizing weights over non-missing fields when an element lacks an indicator (e.g., `H` lacks SMACT `HHI_r`).
+- **Why it was chosen:** Keeping risk factors normalized in `[0, 1]` with explicit sources and missing-data flags avoids silent zero-imputation (which would falsely reward elements with undocumented supply risk) and enables live re-weighting in the Phase 6 web workbench without re-running optimization.
+
+### 2. Charge Neutrality & Feasibility (`src/design/charge_neutrality.py`)
+- **What it does:** Screens candidate discrete compositions using SMACT's documented non-zero oxidation states plus `smact.screening.pauling_test` (with a pymatgen `oxi_state_guesses` fallback for `is_charge_neutral_formula`).
+- **Why it was chosen:** Enforcing mixed cation/anion polarity and Pauling electronegativity ordering rules out unphysical intermetallics or inverted oxidation assignments (e.g., assigning negative charge to an electropositive metal against electronegative chalcogens/pnictides).
+
+### 3. NSGA-II Multi-Objective Optimization & Repair (`src/design/optimizer.py`, `scripts/run_design.py`)
+- **What it does:** Runs 3-objective minimization in `pymoo` (`NSGA2`) over the fold-0 `seed=42` `EvKAN-Attn` surrogate on GPU:
+  1. Target objective: `-y_hat` (`maximize` default) or `|y_hat - target|` (`target=2000.0` MPa) for Fe-based steels (`Fe >= max(train_min, 0.50)`, element bounds strictly within training `[min, max]`); `|clip(y_hat, 0) - 1.34|` for `2–4` element charge-neutral semiconductors over `76` stable training elements (excluding radioactive `Tc/Pm/Th/U` and noble `Xe`).
+  2. Epistemic uncertainty $\sigma_{\text{epi}}(\mathbf{x})$ to steer away from under-constrained compositional extrapolation.
+  3. Sustainability risk $S(\mathbf{x}) = \sum_i f_i S(e_i)$.
+- **Repairs & Post-processing:** Steel offspring undergo exact bisection bounded-simplex projection (`sum(f) = 1`, `lb <= f <= ub`, optional trace thresholding) after crossover and mutation. Band-gap offspring undergo deterministic GCD-balanced stoichiometry repair for mixed-polarity charge neutrality plus a hard feasibility inequality constraint (`160/160` feasible in final population). Non-dominated solutions are L1-deduplicated (`l1_tol = 0.02`), checked against training compositions (`in_training_data`, `closest_training_formula`, `l1_distance_to_nearest_train`), labeled `"computational, not experimentally validated"`, and exported to `web/data/pareto_steels.json` and `web/data/pareto_gap.json`.
+
+### Likely Phase 5 Viva Questions & Answers
+1. **Q: Why use exact bounded simplex projection after crossover and mutation instead of a soft penalty on $\sum f_i \neq 1$?**
+   - **A:** Soft penalties waste search budget on off-simplex compositions that violate physical mass balance and lie outside `EvKAN-Attn`'s training manifold ($\sum f_i = 1$). Exact bisection projection onto $\{v : \mathbf{l} \le v \le \mathbf{u}, \sum v_i = 1\}$ guarantees every evaluated steel offspring is strictly feasible and stays within the training element bounds (`Fe in [0.620, 0.860]`).
+
+2. **Q: Why optimize continuous fractions for steels but bounded small integer stoichiometries (`2–4` elements) for band-gap semiconductors?**
+   - **A:** Structural steels are solid-solution / maraging alloys whose compositions vary continuously across up to 14 alloying elements. In contrast, stoichiometric crystalline semiconductors require charge-balanced integer ratios (`A_a B_b C_c`) of `2–4` elements, which SMACT oxidation-state balancing and Pauling electronegativity testing enforce directly in discrete count space (`160/160` feasible).
+
+3. **Q: What interesting materials-informatics trade-off did NSGA-II reveal on steels?**
+   - **A:** Peak predicted strength (`2456.15` MPa) uses `Co=9.2%` and `Ni=9.8%` with low epistemic uncertainty (`30.43` MPa) and sustainability score `0.1344`. Pushing Co down toward `0.01%` lowers risk to `0.1067` at `2024.5` MPa, while causing $\sigma_{\text{epi}}$ to rise above `72` MPa—showing the model transparently flags sparse Co-lean high-strength regimes.
+
+4. **Q: Why do you flag training overlap AND label every candidate `computational, not experimentally validated`?**
+   - **A:** First, an inverse optimizer can rediscover known training compounds without genuine discovery; measuring L1 distance and canonical reduced-formula match quantifies novelty (`0/43` steel and `0/60` band-gap Pareto candidates match training rows). Second, surrogate ML predictions and SMACT heuristics cannot confirm crystal phase stability, synthesizability, or mechanical/optoelectronic testing without DFT and laboratory synthesis.
+
+
 
 
 

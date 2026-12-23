@@ -1,0 +1,29 @@
+{
+  "phase": "phase5_inverse_design",
+  "seed": 42,
+  "surrogate_checkpoint_fold": 0,
+  "sustainability_weights": {
+    "hhi_reserve": 0.4,
+    "scarcity": 0.3,
+    "toxicity": 0.3
+  },
+  "steels": {
+    "default_mode": "maximize",
+    "target_strength_mpa": 2000.0,
+    "fe_min_fraction": 0.5,
+    "pop_size": 120,
+    "n_gen": 120,
+    "dedup_l1_tol": 0.02,
+    "max_exported": 60
+  },
+  "gap": {
+    "target_band_gap_ev": 1.34,
+    "min_elements": 2,
+    "max_elements": 4,
+    "max_stoich_count": 8,
+    "pop_size": 160,
+    "n_gen": 150,
+    "dedup_l1_tol": 0.02,
+    "max_exported": 60
+  }
+}
