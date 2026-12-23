@@ -183,6 +183,29 @@ Running notes explaining every module, engineering decision, mathematical formul
 4. **Q: Why do you flag training overlap AND label every candidate `computational, not experimentally validated`?**
    - **A:** First, an inverse optimizer can rediscover known training compounds without genuine discovery; measuring L1 distance and canonical reduced-formula match quantifies novelty (`0/43` steel and `0/60` band-gap Pareto candidates match training rows). Second, surrogate ML predictions and SMACT heuristics cannot confirm crystal phase stability, synthesizability, or mechanical/optoelectronic testing without DFT and laboratory synthesis.
 
+---
+
+## Phase 6: Interactive Web Workbench & UID (`src/api/app.py`, `web/`, `docs/UID.md`)
+
+### 1. FastAPI Backend (`src/api/app.py`)
+- **What it does:** Serves `GET /health` and `POST /predict` over the fold-0 `seed=42` `EvKAN-Attn` surrogates (`matbench_steels` in MPa and `matbench_expt_gap` in eV) and mounts `web/` statically at `/` with CORS enabled.
+- **Why it was chosen:** Separating `/predict` from static `web/` JSON caches allows live evaluation of arbitrary valid user formulas on GPU/CPU while letting the identical frontend gracefully switch into **Offline Mode** over static files when the API is unreachable. Invalid formulas raise clean HTTP 422 diagnostics, negative band-gap predictions are clipped cleanly to `>= 0.0` eV while preserving `raw_predicted_value`, and SMACT Pauling charge-neutrality status + closest training composition (L1 distance) are returned per request.
+
+### 2. Zero-Framework Frontend & Shared Formula Parser (`web/index.html`, `web/styles.css`, `web/js/{parser,charts,app}.js`)
+- **What it does:** Implements all 8 interactive views using pure semantic HTML5, responsive CSS3 Grid/Flexbox with light/dark custom properties, ES-module vanilla JavaScript, and native HiDPI Canvas2D scatter/spline charts (`zero` external UI or charting libraries).
+- **Why it was chosen:** Satisfies strict UID vanilla-stack rules and eliminates client/server divergence by matching `web/js/parser.js` directly against `src/data/formula_parser.py` via cross-language automated parity tests (`node tests/test_parser_parity.mjs`). Color-coded element risk badges always pair hue with distinct border styles and explicit text labels (`LOW RISK`, `MOD RISK`, `HIGH RISK`, `UNKNOWN`), two separate meters display $\sigma_{\text{ale}}$ vs $\sigma_{\text{epi}}$, and Offline Mode never fabricates unknown predictions.
+
+### Likely Phase 6 Viva Questions & Answers
+1. **Q: How do you guarantee the JavaScript formula parser agrees with Python's `pymatgen` parser?**
+   - **A:** Both parsers share the exact 118-element IUPAC symbol table, sort normalized `(element, fraction)` pairs by ascending atomic number `Z`, enforce strictly positive finite stoichiometric coefficients, and verify balanced matching brackets (`()`, `[]`). In `tests/test_api_and_js_parser.py`, `pytest` executes Node (`tests/test_parser_parity.mjs`) over shared valid and malformed inputs and asserts `<= 1e-9` fraction parity; this test even caught a discrepancy where `pymatgen` ignored mismatched `[` vs `)`, prompting us to add `_validate_brackets()` in Python as well.
+
+2. **Q: What happens if a user types an arbitrary novel formula while the FastAPI backend is down?**
+   - **A:** On startup or timeout (`1600ms`), `/health` marks Offline Mode active with a visible banner. For an exact precomputed Pareto candidate (`L1 < 1e-3`), the UI displays its cached result flagged as `Offline Precomputed Cache` with live client-side sustainability re-scoring. For any other unknown formula, the dashboard explicitly reports `Unavailable (Offline)` for the property/uncertainty bars while still showing exact client-side stoichiometry and sustainability breakdown—never showing an invented prediction.
+
+3. **Q: How does the interface satisfy WCAG accessibility without sacrificing information density?**
+   - **A:** Semantic landmarks (`header`, `nav[role=tablist]`, `main`, `aside`), WAI-ARIA Left/Right tab switching, `:focus-visible` rings, >= 4.5:1 AA contrast across both Light and Dark themes, keyboard-focusable table rows paired with Canvas hover/click selection, and triple visual+border+text risk cues so color is never the sole indicator.
+
+
 
 
 

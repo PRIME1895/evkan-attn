@@ -39,6 +39,9 @@ CUBLAS_WORKSPACE_CONFIG=:4096:8 .venv/bin/python -m scripts.run_eval --stage all
 .venv/bin/python -m scripts.build_elements_db
 CUBLAS_WORKSPACE_CONFIG=:4096:8 .venv/bin/python -m scripts.run_design
 CUBLAS_WORKSPACE_CONFIG=:4096:8 .venv/bin/pytest
-```
 
-*(Web workbench launch command will be added in Phase 6.)*
+# Launch the interactive web workbench + FastAPI prediction server
+CUBLAS_WORKSPACE_CONFIG=:4096:8 .venv/bin/uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+# Then open http://127.0.0.1:8000/ in your browser
+# (Or run `python3 -m http.server 8001 --directory web` to preview pure Offline Mode)
+```

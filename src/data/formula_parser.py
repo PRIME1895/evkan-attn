@@ -11,6 +11,21 @@ from pymatgen.core import Composition, Element
 _ZERO_COEFF_RE = re.compile(r"(?:[A-Za-z\)\]])0+(?:\.0+)?(?![.\d])")
 
 
+def _validate_brackets(formula: str) -> None:
+    """Reject mismatched or unclosed () / [] brackets before pymatgen parsing."""
+    pairs = {")": "(", "]": "["}
+    stack: list[str] = []
+    for ch in formula:
+        if ch in ("(", "["):
+            stack.append(ch)
+        elif ch in pairs:
+            if not stack or stack[-1] != pairs[ch]:
+                raise ValueError(f"Mismatched or unexpected bracket {ch!r} in {formula!r}")
+            stack.pop()
+    if stack:
+        raise ValueError(f"Unclosed bracket {stack[-1]!r} in {formula!r}")
+
+
 @dataclass(frozen=True)
 class ParsedFormula:
     """Canonical normalized composition representation of a chemical formula."""
@@ -39,6 +54,8 @@ def parse_formula(formula: str) -> ParsedFormula:
 
     if _ZERO_COEFF_RE.search(cleaned):
         raise ValueError(f"Zero stoichiometric coefficient is not allowed in {formula!r}")
+
+    _validate_brackets(cleaned)
 
     try:
         comp = Composition(cleaned)

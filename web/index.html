@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EvKAN-Attn | Sustainable Inverse Materials Design Workbench</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">EK</div>
+        <div>
+          <h1 class="brand-title">EvKAN-Attn Materials Workbench</h1>
+          <p class="brand-subtitle">Uncertainty-Aware Composition Attention &amp; Sustainable Inverse Design</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div id="api-status-pill" class="status-pill status-loading" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </div>
+
+        <fieldset class="task-toggle" aria-label="Prediction task selector">
+          <legend class="sr-only">Material Property Task</legend>
+          <input type="radio" id="task-steels" name="task-selector" value="matbench_steels" checked>
+          <label for="task-steels">Steels (MPa)</label>
+          <input type="radio" id="task-gap" name="task-selector" value="matbench_expt_gap">
+          <label for="task-gap">Band Gap (eV)</label>
+        </fieldset>
+
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          class="btn btn-ghost"
+          aria-pressed="false"
+          aria-label="Toggle dark color theme"
+        >
+          Dark Theme
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Workbench sections">
+      <div class="container nav-inner" role="tablist">
+        <button
+          id="tab-btn-workbench"
+          type="button"
+          class="nav-tab is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-workbench"
+          data-tab="workbench"
+        >
+          Composer &amp; Pareto Explorer
+        </button>
+        <button
+          id="tab-btn-splines"
+          type="button"
+          class="nav-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-splines"
+          data-tab="splines"
+        >
+          B-Spline Sensitivity Viewer
+        </button>
+        <button
+          id="tab-btn-about"
+          type="button"
+          class="nav-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-about"
+          data-tab="about"
+        >
+          Method &amp; Limitations
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="offline-banner" class="offline-banner hidden" role="alert">
+    <div class="container offline-banner-inner">
+      <div>
+        <strong>Offline Mode Active:</strong> FastAPI prediction server is unreachable.
+        Precomputed Pareto candidates, B-spline curves, formula normalization, and live sustainability re-scoring remain active. Arbitrary unknown formulas will <strong>not</strong> receive fabricated predictions.
+      </div>
+      <button id="retry-api-btn" type="button" class="btn btn-small">Retry API</button>
+    </div>
+  </div>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <!-- TAB 1: WORKBENCH -->
+    <section
+      id="panel-workbench"
+      class="tab-panel is-active"
+      role="tabpanel"
+      aria-labelledby="tab-btn-workbench"
+    >
+      <div class="workbench-grid">
+        <!-- LEFT SIDEBAR: COMPOSER + SUSTAINABILITY SLIDERS -->
+        <aside class="control-column" aria-label="Composition and sustainability controls">
+          <!-- View 1 & 2: Formula Composer & Task Options -->
+          <section class="card" aria-labelledby="composer-heading">
+            <div class="card-header">
+              <h2 id="composer-heading">Formula Composer</h2>
+              <span id="composer-task-chip" class="chip">Steels Surrogate</span>
+            </div>
+
+            <form id="composer-form" novalidate>
+              <label for="formula-input" class="field-label">
+                Chemical Formula <span class="hint">(brackets, decimals, spaces supported)</span>
+              </label>
+              <div class="input-row">
+                <input
+                  id="formula-input"
+                  name="formula"
+                  type="text"
+                  class="text-input mono"
+                  value="Fe0.70Cr0.12Ni0.10Co0.05Mo0.02C0.01"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="composer-validation composer-normalized"
+                >
+                <button id="predict-btn" type="submit" class="btn btn-primary">
+                  Evaluate
+                </button>
+              </div>
+
+              <div
+                id="composer-validation"
+                class="validation-msg"
+                role="status"
+                aria-live="polite"
+              ></div>
+
+              <div id="composer-normalized" class="normalized-box" aria-live="polite">
+                <span class="field-sublabel">Normalized Atomic Fractions (sum = 1.0000):</span>
+                <div id="composer-fractions-text" class="mono small-text">—</div>
+              </div>
+            </form>
+
+            <div class="examples-block">
+              <span class="field-sublabel">Quick Examples:</span>
+              <div id="example-chips" class="chip-row" role="group" aria-label="Example formulas"></div>
+            </div>
+          </section>
+
+          <!-- View 3: Sustainability Weight Sliders -->
+          <section class="card" aria-labelledby="weights-heading">
+            <div class="card-header">
+              <h2 id="weights-heading">Sustainability Risk Weights</h2>
+              <button id="reset-weights-btn" type="button" class="btn btn-ghost btn-small">Reset (40/30/30)</button>
+            </div>
+            <p class="muted small-text">
+              Adjust priorities for <em>S</em>(<strong>x</strong>) = &Sigma;<sub>i</sub> <em>f</em><sub>i</sub> <em>S</em>(<em>e</em><sub>i</sub>) (0 = sustainable, 1 = high risk). Pareto table and scatter colors re-score live.
+            </p>
+
+            <div class="slider-group">
+              <div class="slider-row">
+                <div class="slider-label-row">
+                  <label for="w-hhi">Supply Concentration (HHI Reserve)</label>
+                  <output id="w-hhi-out" for="w-hhi" class="mono">40%</output>
+                </div>
+                <input id="w-hhi" type="range" min="0" max="100" step="5" value="40">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label-row">
+                  <label for="w-scarcity">Crustal Scarcity (Log Abundance)</label>
+                  <output id="w-scarcity-out" for="w-scarcity" class="mono">30%</output>
+                </div>
+                <input id="w-scarcity" type="range" min="0" max="100" step="5" value="30">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label-row">
+                  <label for="w-toxicity">Environmental / Toxicity Flag</label>
+                  <output id="w-toxicity-out" for="w-toxicity" class="mono">30%</output>
+                </div>
+                <input id="w-toxicity" type="range" min="0" max="100" step="5" value="30">
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <!-- RIGHT MAIN COLUMN: RESULTS + PARETO CHART & TABLE -->
+        <div class="workspace-column">
+          <!-- View 4 & 5: Results Dashboard & Element Sustainability Tags -->
+          <section class="card" aria-labelledby="results-heading">
+            <div class="card-header">
+              <div class="title-with-badge">
+                <h2 id="results-heading">Prediction &amp; Uncertainty Dashboard</h2>
+                <span class="computational-badge">Computational, Not Experimentally Validated</span>
+              </div>
+              <div id="result-provenance-badges" class="chip-row"></div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="results-loading" class="state-box hidden" role="status" aria-live="polite">
+              <span class="spinner" aria-hidden="true"></span>
+              Evaluating EvKAN-Attn surrogate…
+            </div>
+
+            <!-- Empty State -->
+            <div id="results-empty" class="state-box hidden">
+              Enter a valid chemical formula or click a candidate row below to inspect its predicted property, aleatoric vs. epistemic uncertainty, and element supply-risk breakdown.
+            </div>
+
+            <!-- Error / Offline Notice State -->
+            <div id="results-error" class="alert-box hidden" role="alert"></div>
+
+            <!-- Populated Results Grid -->
+            <div id="results-content" class="results-layout hidden">
+              <div class="kpi-strip">
+                <article class="kpi-card">
+                  <h3 class="kpi-label" id="kpi-prop-label">Predicted Property</h3>
+                  <div class="kpi-value mono" id="kpi-prop-value">—</div>
+                  <div class="kpi-meta small-text" id="kpi-prop-meta">—</div>
+                </article>
+
+                <article class="kpi-card">
+                  <h3 class="kpi-label">Weighted Sustainability S(x)</h3>
+                  <div class="kpi-value mono" id="kpi-sust-value">—</div>
+                  <div class="kpi-meta small-text" id="kpi-sust-meta">Lower indicates lower combined risk</div>
+                </article>
+              </div>
+
+              <!-- Two Separate Uncertainty Bars -->
+              <div class="uncertainty-panel" aria-label="Uncertainty decomposition">
+                <div class="uncertainty-row">
+                  <div class="uncertainty-head">
+                    <span class="uncertainty-name">Aleatoric Uncertainty (&sigma;<sub>ale</sub> — data / measurement noise)</span>
+                    <span class="mono" id="ale-value">—</span>
+                  </div>
+                  <div
+                    class="meter-track"
+                    role="progressbar"
+                    aria-label="Aleatoric uncertainty"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    id="ale-meter-track"
+                  >
+                    <div class="meter-fill meter-ale" id="ale-meter-fill"></div>
+                  </div>
+                </div>
+
+                <div class="uncertainty-row">
+                  <div class="uncertainty-head">
+                    <span class="uncertainty-name">Epistemic Uncertainty (&sigma;<sub>epi</sub> — compositional extrapolation)</span>
+                    <span class="mono" id="epi-value">—</span>
+                  </div>
+                  <div
+                    class="meter-track"
+                    role="progressbar"
+                    aria-label="Epistemic uncertainty"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    id="epi-meter-track"
+                  >
+                    <div class="meter-fill meter-epi" id="epi-meter-fill"></div>
+                  </div>
+                </div>
+                <p class="muted tiny-text" id="uncertainty-caveat">
+                  Note (Meinert et al., 2023): Evidential decomposition into aleatoric and epistemic variance is heuristic rather than exact Bayesian inference.
+                </p>
+              </div>
+
+              <!-- View 5: Element Tags Coloured by Supply-Risk Tier + Explicit Text Cues -->
+              <div class="elements-breakdown">
+                <h3 class="subsection-heading">Constituent Element Risk &amp; Toxicity Breakdown</h3>
+                <div id="element-tags-grid" class="element-tags-grid"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- View 6: Interactive Pareto Front & Sortable Table -->
+          <section class="card" aria-labelledby="pareto-heading">
+            <div class="card-header">
+              <div>
+                <h2 id="pareto-heading">NSGA-II Pareto Candidate Explorer</h2>
+                <p class="muted small-text" id="pareto-subtitle">
+                  Precomputed multi-objective trade-offs (target performance, epistemic &sigma;, sustainability).
+                </p>
+              </div>
+              <div id="steel-mode-wrap" class="mode-toggle-group">
+                <label for="steel-mode-select" class="field-sublabel">Steels Objective:</label>
+                <select id="steel-mode-select" class="select-input">
+                  <option value="maximize">Maximize Strength (Default)</option>
+                  <option value="target">Target 2000 MPa (|y - 2000|)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-bar" role="region" aria-label="Pareto candidate filters">
+              <div class="filter-item">
+                <label for="filter-search">Formula / Element Filter</label>
+                <input id="filter-search" type="search" class="text-input small-input" placeholder="e.g. Al, Si, Ti">
+              </div>
+
+              <div class="filter-item">
+                <div class="slider-label-row">
+                  <label for="filter-max-epi">Max Epistemic &sigma;</label>
+                  <output id="filter-max-epi-out" for="filter-max-epi" class="mono small-text">All</output>
+                </div>
+                <input id="filter-max-epi" type="range" min="0" max="100" step="1" value="100">
+              </div>
+
+              <label class="checkbox-label">
+                <input id="filter-no-high-risk" type="checkbox">
+                Exclude High Risk / High Toxicity Elements
+              </label>
+
+              <label class="checkbox-label">
+                <input id="filter-novel-only" type="checkbox">
+                Novel Only (Exclude Training Matches)
+              </label>
+            </div>
+
+            <!-- Canvas Scatter Plot + Hover Detail -->
+            <div class="pareto-visual-wrap">
+              <div class="canvas-container">
+                <canvas
+                  id="pareto-canvas"
+                  aria-label="Interactive Pareto front scatter chart of sustainability score versus predicted property or target error"
+                ></canvas>
+                <div id="pareto-tooltip" class="canvas-tooltip hidden" role="tooltip"></div>
+              </div>
+              <div class="chart-caption small-text muted" id="pareto-chart-caption">
+                Click or hover any point on the chart or row in the table to inspect composition details.
+              </div>
+            </div>
+
+            <!-- Empty filter state -->
+            <div id="pareto-empty" class="state-box hidden">
+              No Pareto candidates match the active filters. Try relaxing the max epistemic &sigma; or high-risk filter.
+            </div>
+
+            <!-- Sortable Table -->
+            <div class="table-wrap" id="pareto-table-wrap">
+              <table class="data-table" id="pareto-table">
+                <thead>
+                  <tr>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="rank" aria-sort="ascending">Rank</button></th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="formula" aria-sort="none">Formula</button></th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="predicted_value" aria-sort="none" id="th-pred-label">Prediction</button></th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="target_error" aria-sort="none">Target Error</button></th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="epistemic_std" aria-sort="none">&sigma;<sub>epi</sub></button></th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="sustainability_score" aria-sort="none">S(x) Score</button></th>
+                    <th scope="col">Provenance</th>
+                  </tr>
+                </thead>
+                <tbody id="pareto-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VIEW 7 - B-SPLINE SENSITIVITY VIEWER -->
+    <section
+      id="panel-splines"
+      class="tab-panel hidden"
+      role="tabpanel"
+      aria-labelledby="tab-btn-splines"
+    >
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="splines-heading">Learned KAN B-Spline Sensitivity Curves</h2>
+            <p class="muted small-text" id="splines-caveat">
+              Loading caveat…
+            </p>
+          </div>
+          <span class="chip" id="splines-task-chip">matbench_steels</span>
+        </div>
+
+        <div class="splines-controls">
+          <div class="filter-item">
+            <label for="spline-module-filter">Network Module</label>
+            <select id="spline-module-filter" class="select-input">
+              <option value="all">All Modules</option>
+              <option value="attention_ffn">Attention KAN FFN</option>
+              <option value="evidential_head">Evidential Head KAN</option>
+            </select>
+          </div>
+
+          <div class="filter-item spline-select-grow">
+            <label for="spline-curve-select">Learned Edge Spline (Sorted by L1 Importance)</label>
+            <select id="spline-curve-select" class="select-input mono"></select>
+          </div>
+        </div>
+
+        <div class="splines-layout">
+          <div class="canvas-container">
+            <canvas
+              id="spline-canvas"
+              aria-label="Interactive B-spline activation response curve from trained EvKAN-Attn layer"
+            ></canvas>
+            <div id="spline-tooltip" class="canvas-tooltip hidden" role="tooltip"></div>
+          </div>
+
+          <div class="spline-summary-panel">
+            <h3>Selected Edge Statistics</h3>
+            <dl id="spline-meta-dl" class="meta-dl"></dl>
+            <div class="spline-mini-list-wrap">
+              <h4>Top Learned Edges in Module</h4>
+              <div id="spline-edge-list" class="edge-list" role="listbox" aria-label="Top B-spline edges"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VIEW 8 - METHOD & LIMITATIONS -->
+    <section
+      id="panel-about"
+      class="tab-panel hidden"
+      role="tabpanel"
+      aria-labelledby="tab-btn-about"
+    >
+      <div class="about-grid">
+        <article class="card">
+          <h2>Method Architecture (EvKAN-Attn)</h2>
+          <p>
+            <strong>EvKAN-Attn</strong> is an uncertainty-aware neural surrogate (~152k parameters) built for stoichiometry-only materials property prediction and sustainability-constrained inverse design:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Composition Representation:</strong> Fixed 200-d Mat2Vec element embeddings combined with linear + log-scale sinusoidal atomic fraction encodings, projected cleanly into permutation-invariant token vectors.</li>
+            <li><strong>Masked Element Self-Attention:</strong> Multi-head self-attention restricted strictly to present elements (padding slots masked), followed by fraction-weighted pooling over constituent elements.</li>
+            <li><strong>Kolmogorov–Arnold Network (KAN) Layers:</strong> Residual SiLU base functions paired with trainable De Boor cubic B-spline edge activations replace dense MLP feed-forward blocks.</li>
+            <li><strong>Evidential Regression Head:</strong> Predicts Normal-Inverse-Gamma parameters (&gamma;, &nu;, &alpha;, &beta;) via Student-t NLL + evidence regularization, decomposing output variance into aleatoric &sigma;<sub>ale</sub> and epistemic &sigma;<sub>epi</sub> std in physical units.</li>
+            <li><strong>NSGA-II Inverse Design:</strong> Three-objective optimization minimizing target error (or maximizing strength), epistemic uncertainty, and weighted sustainability risk S(x) with simplex bounds and SMACT charge neutrality + Pauling electronegativity screening.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>Observed Benchmarks &amp; Scientific Limitations</h2>
+          <ul class="clean-list">
+            <li><strong>Benchmark Scope:</strong> Evaluated on <code>matbench_steels</code> (<em>N</em> = 312, yield strength in MPa) and <code>matbench_expt_gap</code> (<em>N</em> = 4,604, band gap in eV, 53.21% zero-gap metals) across 5 official CV folds and 3 random seeds.</li>
+            <li><strong>Honest Baseline Comparison:</strong> On 3-seed 5-fold CV, <code>EvKAN-Attn</code> outperforms both <code>CrabNet Reimpl</code> and attention-free <code>EWKAN-style</code> on both tasks (<code>110.47</code> vs <code>136.74</code> / <code>126.23</code> MPa; <code>0.4303</code> vs <code>0.4644</code> / <code>0.5562</code> eV), while gradient-boosted trees on Magpie features (<code>XGBoost</code>) remain slightly ahead (<code>104.93</code> MPa and <code>0.4194</code> eV). Parameter-matched dense MLP ablations achieve comparable accuracy, confirming most gains stem from attention + fraction encoding rather than splines alone.</li>
+            <li><strong>Evidential UQ Caveat (Meinert et al., 2023):</strong> Evidential epistemic/aleatoric disentanglement is heuristic. Empirically, single-pass <code>EvKAN-Attn</code> increases &sigma;<sub>epi</sub> on <code>Leave-Halides-Out</code> and <code>Steels-Cluster-Out</code>, but fails on <code>Leave-Te-Out</code> (AUROC 0.478) due to smooth Mat2Vec element similarity, whereas a 5-member ensemble separates all 4 OOD splits cleanly.</li>
+            <li><strong>Design Disclaimer:</strong> All Pareto candidates are <strong>computational, not experimentally validated</strong>. SMACT charge neutrality and formal oxidation states do not guarantee thermodynamic phase stability, crystal synthesizability, or defect tolerance without DFT relaxation and lab synthesis.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <span>EvKAN-Attn Workbench &middot; Courses: 23CHY115 (Materials Informatics) &amp; User Interface Design</span>
+      <span>Surrogate: Fold-0 (seed 42) &middot; Zero external UI/chart frameworks</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
