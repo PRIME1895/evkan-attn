@@ -205,6 +205,25 @@ Running notes explaining every module, engineering decision, mathematical formul
 3. **Q: How does the interface satisfy WCAG accessibility without sacrificing information density?**
    - **A:** Semantic landmarks (`header`, `nav[role=tablist]`, `main`, `aside`), WAI-ARIA Left/Right tab switching, `:focus-visible` rings, >= 4.5:1 AA contrast across both Light and Dark themes, keyboard-focusable table rows paired with Canvas hover/click selection, and triple visual+border+text risk cues so color is never the sole indicator.
 
+---
+
+## Phase 7: Final Report, Reference Audit & Submission (`docs/REPORT.md`, `docs/SLIDES_AND_DEMO.md`, `README.md`)
+
+### 1. Publisher Reference Audit & Taylor Sparks Lineage
+- **What was audited:** All 7 references in `DOC-20261121-WA0032.pdf` were checked directly against publisher DOIs and proceedings indices (`Dunn 2020`, `Zhuo 2018`, `Wang & Sparks 2021`, `De Breuck 2021`, `Amini 2020`, `Liu 2025`, `Zu 2026`). All 7 match real publications (`Nano Letters 26(15)` 2026, `ICLR 2025 Oral`, etc.).
+- **Taylor Sparks conceptual overlap:** Verified two direct pillars from **Taylor D. Sparks (University of Utah)**: (1) **CrabNet** (Wang, Kauwe, Murdock, & Sparks, 2021, Ref 3)—composition-restricted element attention + Mat2Vec embeddings + fractional encodings + Matbench evaluation baselines; and (2) **Gaultois, Sparks et al. (2013)**—introducing Herfindahl–Hirschman Index reserve concentration (`HHI_R`) and crustal scarcity screening in materials informatics, supplied through `SMACT`.
+
+### 2. Rewriting Unsupported Abstract Claims
+- **Why edits were documented explicitly:** Experimental findings did not fully support unconstrained claims of *mathematical disentanglement* (`Gap: Leave-Te-Out` failed with `AUROC = 0.478`; label noise inflated both $\sigma_{\text{ale}}$ and $\sigma_{\text{epi}}$, supporting Meinert et al. 2023) or *KAN layers preventing MLP small-sample overfitting* (`MLP Instead of KAN` with `153,284` params achieved `107.68` MPa vs `110.47` MPa and `0.4243` eV vs `0.4303` eV). Following Rule 1 and Rule 2, `docs/REPORT.md` provides a corrected abstract paired with a point-by-point list of changes.
+
+### Likely Phase 7 Viva Questions & Answers
+1. **Q: If `Magpie + XGBoost` and parameter-matched `MLP` performed competitively or better in MAE/R², why keep `EvKAN-Attn`?**
+   - **A:** `EvKAN-Attn` still significantly beats the end-to-end neural baselines (`CrabNet Reimpl` `11.99M` params and attention-free `EWKAN-style`) in a compact `152k`-parameter footprint (`~75 MiB` VRAM), achieves best Student-t NLL (`-0.477`) and calibration (`ECE = 0.083`) on experimental band gaps alongside strong Spearman error correlation (`0.708`), and supplies differentiable composition-attention + spline inspection that tree models lack. Crucially, reporting where XGBoost and Deep Ensembles outperform it demonstrates scientific honesty.
+
+2. **Q: What does this project intentionally NOT claim?**
+   - **A:** It does not claim experimental validation or DFT convex-hull phase stability for any NSGA-II candidate, does not claim causal physical law discovery from latent KAN spline plots, and explicitly adopts Meinert et al. (2023)'s warning that single-pass evidential epistemic/aleatoric splits are heuristic.
+
+
 
 
 
