@@ -11,6 +11,7 @@ __pycache__/
 # Large cached datasets / raw external downloads / checkpoints
 data/raw/
 data/external/
+data/processed/
 *.pt
 *.pth
 *.ckpt

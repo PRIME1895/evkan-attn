@@ -1,0 +1,93 @@
+{
+  "label": "XGBoost (Magpie 132-d)",
+  "summary": {
+    "mae": {
+      "mean": 104.92759934510809,
+      "std": 18.602068713930237
+    },
+    "rmse": {
+      "mean": 155.61954563821183,
+      "std": 35.11283997286769
+    },
+    "r2": {
+      "mean": 0.7236081097999545,
+      "std": 0.10401829751540866
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "mae": 114.66896546378968,
+      "rmse": 188.78129615483738,
+      "r2": 0.5831167253918157
+    },
+    {
+      "fold": 1,
+      "mae": 79.3121027870784,
+      "rmse": 105.88014986131668,
+      "r2": 0.8658237382110355
+    },
+    {
+      "fold": 2,
+      "mae": 112.77276611328124,
+      "rmse": 159.4596140334644,
+      "r2": 0.6990850175079039
+    },
+    {
+      "fold": 3,
+      "mae": 125.36342694682462,
+      "rmse": 187.1087229688545,
+      "r2": 0.6999730151271847
+    },
+    {
+      "fold": 4,
+      "mae": 92.52073541456653,
+      "rmse": 136.86794517258616,
+      "r2": 0.7700420527618326
+    }
+  ],
+  "fold_meta": [
+    {
+      "fold": 0,
+      "selected_params": {
+        "max_depth": 4,
+        "best_iteration": 533
+      },
+      "inner_val_mae": 105.75211278011925
+    },
+    {
+      "fold": 1,
+      "selected_params": {
+        "max_depth": 6,
+        "best_iteration": 534
+      },
+      "inner_val_mae": 73.0282779091283
+    },
+    {
+      "fold": 2,
+      "selected_params": {
+        "max_depth": 4,
+        "best_iteration": 335
+      },
+      "inner_val_mae": 100.41468120374176
+    },
+    {
+      "fold": 3,
+      "selected_params": {
+        "max_depth": 4,
+        "best_iteration": 327
+      },
+      "inner_val_mae": 121.29386885793583
+    },
+    {
+      "fold": 4,
+      "selected_params": {
+        "max_depth": 6,
+        "best_iteration": 302
+      },
+      "inner_val_mae": 88.8229646381579
+    }
+  ],
+  "elapsed_sec": 4.42,
+  "peak_vram_mb": 0.0
+}

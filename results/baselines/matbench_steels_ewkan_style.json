@@ -1,0 +1,88 @@
+{
+  "label": "EWKAN-style (attention-free linear-pooled KAN, Zu et al. 2026)",
+  "summary": {
+    "mae": {
+      "mean": 126.22645367082319,
+      "std": 12.217960756312218
+    },
+    "rmse": {
+      "mean": 186.78853296302216,
+      "std": 17.040413363518397
+    },
+    "r2": {
+      "mean": 0.6010605909970357,
+      "std": 0.10264645830301698
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "mae": 132.33731284291446,
+      "rmse": 208.9360100193785,
+      "r2": 0.48935023296567803
+    },
+    {
+      "fold": 1,
+      "mae": 113.36129853251592,
+      "rmse": 166.5824413602269,
+      "r2": 0.6678723453591988
+    },
+    {
+      "fold": 2,
+      "mae": 137.94838593550352,
+      "rmse": 193.07428320987302,
+      "r2": 0.5588449480650663
+    },
+    {
+      "fold": 3,
+      "mae": 112.68557799251415,
+      "rmse": 172.94479719305141,
+      "r2": 0.7436771926617908
+    },
+    {
+      "fold": 4,
+      "mae": 134.79969305066794,
+      "rmse": 192.40513303258106,
+      "r2": 0.5455582359334448
+    }
+  ],
+  "fold_meta": [
+    {
+      "fold": 0,
+      "selected_embed_dim": 16,
+      "n_params": 6987,
+      "best_epoch": 170,
+      "inner_val_mae": 93.3896292204216
+    },
+    {
+      "fold": 1,
+      "selected_embed_dim": 7,
+      "n_params": 1929,
+      "best_epoch": 228,
+      "inner_val_mae": 92.25731851098159
+    },
+    {
+      "fold": 2,
+      "selected_embed_dim": 7,
+      "n_params": 1929,
+      "best_epoch": 128,
+      "inner_val_mae": 129.2589985792111
+    },
+    {
+      "fold": 3,
+      "selected_embed_dim": 16,
+      "n_params": 6987,
+      "best_epoch": 182,
+      "inner_val_mae": 116.0471420633363
+    },
+    {
+      "fold": 4,
+      "selected_embed_dim": 16,
+      "n_params": 6987,
+      "best_epoch": 141,
+      "inner_val_mae": 119.06852561598632
+    }
+  ],
+  "elapsed_sec": 27.39,
+  "peak_vram_mb": 32.49
+}

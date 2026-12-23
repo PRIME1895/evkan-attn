@@ -1,0 +1,958 @@
+{
+  "config": {
+    "phase": "phase2_baselines",
+    "seed": 42,
+    "val_fraction": 0.15,
+    "models": {
+      "dummy_mean": {
+        "label": "Dummy Mean Predictor"
+      },
+      "magpie_rf": {
+        "label": "Random Forest (Magpie 132-d)",
+        "n_estimators": 500,
+        "max_features_grid": [
+          "sqrt",
+          0.3,
+          1.0
+        ],
+        "min_samples_leaf_grid": [
+          1,
+          3
+        ]
+      },
+      "magpie_xgb": {
+        "label": "XGBoost (Magpie 132-d)",
+        "n_estimators": 1500,
+        "learning_rate": 0.03,
+        "max_depth_grid": [
+          4,
+          6
+        ],
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "early_stopping_rounds": 50
+      },
+      "crabnet_reimpl": {
+        "label": "CrabNet (faithful PyTorch reimplementation, Wang et al. 2021)",
+        "d_model": 512,
+        "n_layers": 3,
+        "heads": 4,
+        "dim_feedforward": 2048,
+        "dropout": 0.1,
+        "out_hidden": [
+          1024,
+          512,
+          256,
+          128
+        ],
+        "pe_resolution": 5000,
+        "ple_resolution": 5000,
+        "fudge": 0.02,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "epochs_by_task": {
+          "matbench_steels": 150,
+          "matbench_expt_gap": 80
+        },
+        "batch_size_by_task": {
+          "matbench_steels": 32,
+          "matbench_expt_gap": 128
+        },
+        "patience": 25
+      },
+      "ewkan_style": {
+        "label": "EWKAN-style (attention-free linear-pooled KAN, Zu et al. 2026)",
+        "embed_dims_grid": [
+          7,
+          16
+        ],
+        "grid_size": 5,
+        "spline_degree": 2,
+        "grid_range": [
+          -2.5,
+          2.5
+        ],
+        "base_activation": "relu",
+        "lr": 0.005,
+        "weight_decay": 0.0001,
+        "epochs_by_task": {
+          "matbench_steels": 250,
+          "matbench_expt_gap": 120
+        },
+        "batch_size_by_task": {
+          "matbench_steels": 32,
+          "matbench_expt_gap": 128
+        },
+        "patience": 30
+      }
+    }
+  },
+  "tasks": {
+    "matbench_steels": {
+      "task": "matbench_steels",
+      "unit": "MPa",
+      "n_samples": 312,
+      "device": "cuda:0",
+      "models": {
+        "dummy_mean": {
+          "label": "Dummy Mean Predictor",
+          "summary": {
+            "mae": {
+              "mean": 229.74452965311315,
+              "std": 10.840240309058023
+            },
+            "rmse": {
+              "mean": 301.2211486665294,
+              "std": 23.98750385459387
+            },
+            "r2": {
+              "mean": -0.009186464735196109,
+              "std": 0.0059381667256042416
+            }
+          },
+          "per_fold": [
+            {
+              "fold": 0,
+              "mae": 241.45907439280927,
+              "rmse": 293.7245476133424,
+              "r2": -0.00919951129456309
+            },
+            {
+              "fold": 1,
+              "mae": 219.37703193727293,
+              "rmse": 289.22527928223457,
+              "r2": -0.0011959672718080405
+            },
+            {
+              "fold": 2,
+              "mae": 225.79322580645163,
+              "rmse": 291.54101222342297,
+              "r2": -0.005869661057561482
+            },
+            {
+              "fold": 3,
+              "mae": 241.20352258064514,
+              "rmse": 343.9346268440691,
+              "r2": -0.013734092956998678
+            },
+            {
+              "fold": 4,
+              "mae": 220.889793548387,
+              "rmse": 287.6802773695781,
+              "r2": -0.015933091095049257
+            }
+          ],
+          "fold_meta": [
+            {
+              "fold": 0
+            },
+            {
+              "fold": 1
+            },
+            {
+              "fold": 2
+            },
+            {
+              "fold": 3
+            },
+            {
+              "fold": 4
+            }
+          ],
+          "elapsed_sec": 0.9,
+          "peak_vram_mb": 0.0
+        },
+        "magpie_rf": {
+          "label": "Random Forest (Magpie 132-d)",
+          "summary": {
+            "mae": {
+              "mean": 106.58857352790585,
+              "std": 13.981277659488931
+            },
+            "rmse": {
+              "mean": 154.12798890238736,
+              "std": 30.821281739495742
+            },
+            "r2": {
+              "mean": 0.7253530858551301,
+              "std": 0.11590393180029755
+            }
+          },
+          "per_fold": [
+            {
+              "fold": 0,
+              "mae": 115.93465079365073,
+              "rmse": 196.93682040172092,
+              "r2": 0.5463192125896519
+            },
+            {
+              "fold": 1,
+              "mae": 88.19215555555544,
+              "rmse": 117.41870607991393,
+              "r2": 0.8349858548259117
+            },
+            {
+              "fold": 2,
+              "mae": 118.28179677419398,
+              "rmse": 165.66735621760535,
+              "r2": 0.6751998075404494
+            },
+            {
+              "fold": 3,
+              "mae": 115.65710967741911,
+              "rmse": 158.17156818102617,
+              "r2": 0.7855978732288137
+            },
+            {
+              "fold": 4,
+              "mae": 94.87715483871004,
+              "rmse": 132.44549363167047,
+              "r2": 0.784662681090824
+            }
+          ],
+          "fold_meta": [
+            {
+              "fold": 0,
+              "selected_params": {
+                "max_features": 1.0,
+                "min_samples_leaf": 1
+              },
+              "inner_val_mae": 113.91291052631644
+            },
+            {
+              "fold": 1,
+              "selected_params": {
+                "max_features": 1.0,
+                "min_samples_leaf": 1
+              },
+              "inner_val_mae": 81.25203684210612
+            },
+            {
+              "fold": 2,
+              "selected_params": {
+                "max_features": "sqrt",
+                "min_samples_leaf": 1
+              },
+              "inner_val_mae": 102.56244736842062
+            },
+            {
+              "fold": 3,
+              "selected_params": {
+                "max_features": 0.3,
+                "min_samples_leaf": 1
+              },
+              "inner_val_mae": 127.07289473684257
+            },
+            {
+              "fold": 4,
+              "selected_params": {
+                "max_features": 1.0,
+                "min_samples_leaf": 1
+              },
+              "inner_val_mae": 94.82084210526196
+            }
+          ],
+          "elapsed_sec": 15.4,
+          "peak_vram_mb": 0.0
+        },
+        "magpie_xgb": {
+          "label": "XGBoost (Magpie 132-d)",
+          "summary": {
+            "mae": {
+              "mean": 104.92759934510809,
+              "std": 18.602068713930237
+            },
+            "rmse": {
+              "mean": 155.61954563821183,
+              "std": 35.11283997286769
+            },
+            "r2": {
+              "mean": 0.7236081097999545,
+              "std": 0.10401829751540866
+            }
+          },
+          "per_fold": [
+            {
+              "fold": 0,
+              "mae": 114.66896546378968,
+              "rmse": 188.78129615483738,
+              "r2": 0.5831167253918157
+            },
+            {
+              "fold": 1,
+              "mae": 79.3121027870784,
+              "rmse": 105.88014986131668,
+              "r2": 0.8658237382110355
+            },
+            {
+              "fold": 2,
+              "mae": 112.77276611328124,
+              "rmse": 159.4596140334644,
+              "r2": 0.6990850175079039
+            },
+            {
+              "fold": 3,
+              "mae": 125.36342694682462,
+              "rmse": 187.1087229688545,
+              "r2": 0.6999730151271847
+            },
+            {
+              "fold": 4,
+              "mae": 92.52073541456653,
+              "rmse": 136.86794517258616,
+              "r2": 0.7700420527618326
+            }
+          ],
+          "fold_meta": [
+            {
+              "fold": 0,
+              "selected_params": {
+                "max_depth": 4,
+                "best_iteration": 533
+              },
+              "inner_val_mae": 105.75211278011925
+            },
+            {
+              "fold": 1,
+              "selected_params": {
+                "max_depth": 6,
+                "best_iteration": 534
+              },
+              "inner_val_mae": 73.0282779091283
+            },
+            {
+              "fold": 2,
+              "selected_params": {
+                "max_depth": 4,
+                "best_iteration": 335
+              },
+              "inner_val_mae": 100.41468120374176
+            },
+            {
+              "fold": 3,
+              "selected_params": {
+                "max_depth": 4,
+                "best_iteration": 327
+              },
+              "inner_val_mae": 121.29386885793583
+            },
+            {
+              "fold": 4,
+              "selected_params": {
+                "max_depth": 6,
+                "best_iteration": 302
+              },
+              "inner_val_mae": 88.8229646381579
+            }
+          ],
+          "elapsed_sec": 4.42,
+          "peak_vram_mb": 0.0
+        },
+        "crabnet_reimpl": {
+          "label": "CrabNet (faithful PyTorch reimplementation, Wang et al. 2021)",
+          "summary": {
+            "mae": {
+              "mean": 136.74453342454166,
+              "std": 26.486889847348298
+            },
+            "rmse": {
+              "mean": 206.88537085158896,
+              "std": 36.68100301174206
+            },
+            "r2": {
+              "mean": 0.5152878729066362,
+              "std": 0.14765048704843367
+            }
+          },
+          "per_fold": [
+            {
+              "fold": 0,
+              "mae": 164.55003215860404,
+              "rmse": 239.03312840646996,
+              "r2": 0.33163648359023445
+            },
+            {
+              "fold": 1,
+              "mae": 106.88508988270732,
+              "rmse": 156.05335896976493,
+              "r2": 0.7085306881816792
+            },
+            {
+              "fold": 2,
+              "mae": 149.6275815355829,
+              "rmse": 221.66651214222247,
+              "r2": 0.4185095718487012
+            },
+            {
+              "fold": 3,
+              "mae": 152.7412117569186,
+              "rmse": 236.57240011213295,
+              "r2": 0.5203765594582597
+            },
+            {
+              "fold": 4,
+              "mae": 109.91875178889548,
+              "rmse": 181.1014546273544,
+              "r2": 0.5973860614543063
+            }
+          ],
+          "fold_meta": [
+            {
+              "fold": 0,
+              "n_params": 11987206,
+              "best_epoch": 26,
+              "inner_val_mae": 192.149625720856
+            },
+            {
+              "fold": 1,
+              "n_params": 11987206,
+              "best_epoch": 76,
+              "inner_val_mae": 131.38033482278504
+            },
+            {
+              "fold": 2,
+              "n_params": 11987206,
+              "best_epoch": 56,
+              "inner_val_mae": 92.8819360714363
+            },
+            {
+              "fold": 3,
+              "n_params": 11987206,
+              "best_epoch": 30,
+              "inner_val_mae": 84.63271377907243
+            },
+            {
+              "fold": 4,
+              "n_params": 11987206,
+              "best_epoch": 74,
+              "inner_val_mae": 113.98982315719236
+            }
+          ],
+          "elapsed_sec": 57.96,
+          "peak_vram_mb": 314.58
+        },
+        "ewkan_style": {
+          "label": "EWKAN-style (attention-free linear-pooled KAN, Zu et al. 2026)",
+          "summary": {
+            "mae": {
+              "mean": 126.22645367082319,
+              "std": 12.217960756312218
+            },
+            "rmse": {
+              "mean": 186.78853296302216,
+              "std": 17.040413363518397
+            },
+            "r2": {
+              "mean": 0.6010605909970357,
+              "std": 0.10264645830301698
+            }
+          },
+          "per_fold": [
+            {
+              "fold": 0,
+              "mae": 132.33731284291446,
+              "rmse": 208.9360100193785,
+              "r2": 0.48935023296567803
+            },
+            {
+              "fold": 1,
+              "mae": 113.36129853251592,
+              "rmse": 166.5824413602269,
+              "r2": 0.6678723453591988
+            },
+            {
+              "fold": 2,
+              "mae": 137.94838593550352,
+              "rmse": 193.07428320987302,
+              "r2": 0.5588449480650663
+            },
+            {
+              "fold": 3,
+              "mae": 112.68557799251415,
+              "rmse": 172.94479719305141,
+              "r2": 0.7436771926617908
+            },
+            {
+              "fold": 4,
+              "mae": 134.79969305066794,
+              "rmse": 192.40513303258106,
+              "r2": 0.5455582359334448
+            }
+          ],
+          "fold_meta": [
+            {
+              "fold": 0,
+              "selected_embed_dim": 16,
+              "n_params": 6987,
+              "best_epoch": 170,
+              "inner_val_mae": 93.3896292204216
+            },
+            {
+              "fold": 1,
+              "selected_embed_dim": 7,
+              "n_params": 1929,
+              "best_epoch": 228,
+              "inner_val_mae": 92.25731851098159
+            },
+            {
+              "fold": 2,
+              "selected_embed_dim": 7,
+              "n_params": 1929,
+              "best_epoch": 128,
+              "inner_val_mae": 129.2589985792111
+            },
+            {
+              "fold": 3,
+              "selected_embed_dim": 16,
+              "n_params": 6987,
+              "best_epoch": 182,
+              "inner_val_mae": 116.0471420633363
+            },
+            {
+              "fold": 4,
+              "selected_embed_dim": 16,
+              "n_params": 6987,
+              "best_epoch": 141,
+              "inner_val_mae": 119.06852561598632
+            }
+          ],
+          "elapsed_sec": 27.39,
+          "peak_vram_mb": 32.49
+        }
+      }
+    },
+    "matbench_expt_gap": {
+      "task": "matbench_expt_gap",
+      "unit": "eV",
+      "n_samples": 4604,
+      "device": "cuda:0",
+      "models": {
+        "dummy_mean": {
+          "label": "Dummy Mean Predictor",
+          "summary": {
+            "mae": {
+              "mean": 1.1435269609161665,
+              "std": 0.0346715522079255
+            },
+            "rmse": {
+              "mean": 1.443759823443833,
+              "std": 0.07909484139332106
+            },
+            "r2": {
+              "mean": -0.002376925337698044,
+              "std": 0.0017866640565850403
+            }
+          },
+          "per_fold": [
+            {
+              "fold": 0,
+              "mae": 1.096468004680365,
+              "rmse": 1.3396579641029074,
+              "r2": -0.0020645951083768654
+            },
+            {
+              "fold": 1,
+              "mae": 1.1922119265587139,
+              "rmse": 1.5155923025216185,
+              "r2": -0.005006121590727108
+            },
+            {
+              "fold": 2,
+              "mae": 1.1526881705214234,
+              "rmse": 1.52680793386228,
+              "r2": -0.0013952491605235817
+            },
+            {
+              "fold": 3,
+              "mae": 1.1445202551972367,
+              "rmse": 1.4388722291344922,
+              "r2": -0.0003122984507120119
+            },
+            {
+              "fold": 4,
+              "mae": 1.131746447623094,
+              "rmse": 1.3978686875978676,
+              "r2": -0.003106362378150651
+            }
+          ],
+          "fold_meta": [
+            {
+              "fold": 0
+            },
+            {
+              "fold": 1
+            },
+            {
+              "fold": 2
+            },
+            {
+              "fold": 3
+            },
+            {
+              "fold": 4
+            }
+          ],
+          "elapsed_sec": 0.13,
+          "peak_vram_mb": 0.0
+        },
+        "magpie_rf": {
+          "label": "Random Forest (Magpie 132-d)",
+          "summary": {
+            "mae": {
+              "mean": 0.4440948782370408,
+              "std": 0.020710338402105077
+            },
+            "rmse": {
+              "mean": 0.8177163556610958,
+              "std": 0.07002927931031316
+            },
+            "r2": {
+              "mean": 0.6763174451122833,
+              "std": 0.04929501495936016
+            }
+          },
+          "per_fold": [
+            {
+              "fold": 0,
+              "mae": 0.4363429168088515,
+              "rmse": 0.8022035060685392,
+              "r2": 0.6406836586562927
+            },
+            {
+              "fold": 1,
+              "mae": 0.4348485993485341,
+              "rmse": 0.7613333223864511,
+              "r2": 0.7463974579245067
+            },
+            {
+              "fold": 2,
+              "mae": 0.4804579768367715,
+              "rmse": 0.9399098961247921,
+              "r2": 0.6205022939550864
+            },
+            {
+              "fold": 3,
+              "mae": 0.42892099756992896,
+              "rmse": 0.7920593988000868,
+              "r2": 0.6968855428294456
+            },
+            {
+              "fold": 4,
+              "mae": 0.4399039006211179,
+              "rmse": 0.7930756549256099,
+              "r2": 0.6771182721960858
+            }
+          ],
+          "fold_meta": [
+            {
+              "fold": 0,
+              "selected_params": {
+                "max_features": 1.0,
+                "min_samples_leaf": 1
+              },
+              "inner_val_mae": 0.44622659795057246
+            },
+            {
+              "fold": 1,
+              "selected_params": {
+                "max_features": "sqrt",
+                "min_samples_leaf": 1
+              },
+              "inner_val_mae": 0.4879626013949881
+            },
+            {
+              "fold": 2,
+              "selected_params": {
+                "max_features": 0.3,
+                "min_samples_leaf": 1
+              },
+              "inner_val_mae": 0.4280044520795661
+            },
+            {
+              "fold": 3,
+              "selected_params": {
+                "max_features": 0.3,
+                "min_samples_leaf": 1
+              },
+              "inner_val_mae": 0.4424922965641954
+            },
+            {
+              "fold": 4,
+              "selected_params": {
+                "max_features": 1.0,
+                "min_samples_leaf": 1
+              },
+              "inner_val_mae": 0.4186043713080167
+            }
+          ],
+          "elapsed_sec": 77.24,
+          "peak_vram_mb": 0.0
+        },
+        "magpie_xgb": {
+          "label": "XGBoost (Magpie 132-d)",
+          "summary": {
+            "mae": {
+              "mean": 0.41943007494057155,
+              "std": 0.01743087821425084
+            },
+            "rmse": {
+              "mean": 0.7961844156221123,
+              "std": 0.06632234697908898
+            },
+            "r2": {
+              "mean": 0.6931231443739178,
+              "std": 0.04542279065019491
+            }
+          },
+          "per_fold": [
+            {
+              "fold": 0,
+              "mae": 0.4114148403190669,
+              "rmse": 0.7716360249995077,
+              "r2": 0.6675450162754204
+            },
+            {
+              "fold": 1,
+              "mae": 0.40343363015579503,
+              "rmse": 0.733111108998663,
+              "r2": 0.7648507887477511
+            },
+            {
+              "fold": 2,
+              "mae": 0.4479611679290188,
+              "rmse": 0.9088719823253485,
+              "r2": 0.645152179598911
+            },
+            {
+              "fold": 3,
+              "mae": 0.41121318707068744,
+              "rmse": 0.7843973861705169,
+              "r2": 0.702721553545528
+            },
+            {
+              "fold": 4,
+              "mae": 0.42312754922828943,
+              "rmse": 0.7829055756165252,
+              "r2": 0.6853461837019781
+            }
+          ],
+          "fold_meta": [
+            {
+              "fold": 0,
+              "selected_params": {
+                "max_depth": 6,
+                "best_iteration": 1262
+              },
+              "inner_val_mae": 0.41606248226704307
+            },
+            {
+              "fold": 1,
+              "selected_params": {
+                "max_depth": 6,
+                "best_iteration": 1492
+              },
+              "inner_val_mae": 0.45096648847455434
+            },
+            {
+              "fold": 2,
+              "selected_params": {
+                "max_depth": 6,
+                "best_iteration": 1384
+              },
+              "inner_val_mae": 0.3856409301923744
+            },
+            {
+              "fold": 3,
+              "selected_params": {
+                "max_depth": 6,
+                "best_iteration": 1499
+              },
+              "inner_val_mae": 0.4069207083978764
+            },
+            {
+              "fold": 4,
+              "selected_params": {
+                "max_depth": 6,
+                "best_iteration": 1261
+              },
+              "inner_val_mae": 0.3960329751690823
+            }
+          ],
+          "elapsed_sec": 16.48,
+          "peak_vram_mb": 0.0
+        },
+        "crabnet_reimpl": {
+          "label": "CrabNet (faithful PyTorch reimplementation, Wang et al. 2021)",
+          "summary": {
+            "mae": {
+              "mean": 0.46440466419370435,
+              "std": 0.046686319349101904
+            },
+            "rmse": {
+              "mean": 0.9859650776130383,
+              "std": 0.08713938898338797
+            },
+            "r2": {
+              "mean": 0.5314557109296612,
+              "std": 0.056334809067086794
+            }
+          },
+          "per_fold": [
+            {
+              "fold": 0,
+              "mae": 0.4149844292859,
+              "rmse": 0.9078160394241611,
+              "r2": 0.5398456194821695
+            },
+            {
+              "fold": 1,
+              "mae": 0.4289347238445414,
+              "rmse": 0.9466002921434311,
+              "r2": 0.6079538497056673
+            },
+            {
+              "fold": 2,
+              "mae": 0.5208701799772879,
+              "rmse": 1.1307374208619412,
+              "r2": 0.4507624253736401
+            },
+            {
+              "fold": 3,
+              "mae": 0.45191832107054636,
+              "rmse": 0.9986577585685535,
+              "r2": 0.518135970625752
+            },
+            {
+              "fold": 4,
+              "mae": 0.5053156667902456,
+              "rmse": 0.9460138770671054,
+              "r2": 0.5405806894610772
+            }
+          ],
+          "fold_meta": [
+            {
+              "fold": 0,
+              "n_params": 11987206,
+              "best_epoch": 51,
+              "inner_val_mae": 0.38600868421490997
+            },
+            {
+              "fold": 1,
+              "n_params": 11987206,
+              "best_epoch": 63,
+              "inner_val_mae": 0.4234568192387938
+            },
+            {
+              "fold": 2,
+              "n_params": 11987206,
+              "best_epoch": 25,
+              "inner_val_mae": 0.4325982431900304
+            },
+            {
+              "fold": 3,
+              "n_params": 11987206,
+              "best_epoch": 59,
+              "inner_val_mae": 0.40021109183031117
+            },
+            {
+              "fold": 4,
+              "n_params": 11987206,
+              "best_epoch": 25,
+              "inner_val_mae": 0.5189969452448128
+            }
+          ],
+          "elapsed_sec": 234.82,
+          "peak_vram_mb": 326.1
+        },
+        "ewkan_style": {
+          "label": "EWKAN-style (attention-free linear-pooled KAN, Zu et al. 2026)",
+          "summary": {
+            "mae": {
+              "mean": 0.5562336420696082,
+              "std": 0.023778869122602797
+            },
+            "rmse": {
+              "mean": 1.0356944310996026,
+              "std": 0.09399685125799619
+            },
+            "r2": {
+              "mean": 0.4837631540034913,
+              "std": 0.05715967434211347
+            }
+          },
+          "per_fold": [
+            {
+              "fold": 0,
+              "mae": 0.5329427298858962,
+              "rmse": 0.9182842758619735,
+              "r2": 0.5291721401855816
+            },
+            {
+              "fold": 1,
+              "mae": 0.5916275730955545,
+              "rmse": 1.0162070673403931,
+              "r2": 0.5481769871626914
+            },
+            {
+              "fold": 2,
+              "mae": 0.568721106006998,
+              "rmse": 1.1757629193378365,
+              "r2": 0.4061507263864109
+            },
+            {
+              "fold": 3,
+              "mae": 0.541906302512191,
+              "rmse": 1.061970401628935,
+              "r2": 0.45510104834818355
+            },
+            {
+              "fold": 4,
+              "mae": 0.5459704988474018,
+              "rmse": 1.0062474913288744,
+              "r2": 0.4802148679345888
+            }
+          ],
+          "fold_meta": [
+            {
+              "fold": 0,
+              "selected_embed_dim": 16,
+              "n_params": 6987,
+              "best_epoch": 22,
+              "inner_val_mae": 0.5169027977187137
+            },
+            {
+              "fold": 1,
+              "selected_embed_dim": 7,
+              "n_params": 1929,
+              "best_epoch": 65,
+              "inner_val_mae": 0.5783566623314347
+            },
+            {
+              "fold": 2,
+              "selected_embed_dim": 16,
+              "n_params": 6987,
+              "best_epoch": 28,
+              "inner_val_mae": 0.5001328161545604
+            },
+            {
+              "fold": 3,
+              "selected_embed_dim": 16,
+              "n_params": 6987,
+              "best_epoch": 30,
+              "inner_val_mae": 0.5462739279760753
+            },
+            {
+              "fold": 4,
+              "selected_embed_dim": 16,
+              "n_params": 6987,
+              "best_epoch": 42,
+              "inner_val_mae": 0.5276378149381138
+            }
+          ],
+          "elapsed_sec": 36.89,
+          "peak_vram_mb": 33.48
+        }
+      }
+    }
+  }
+}

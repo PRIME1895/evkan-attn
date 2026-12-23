@@ -64,3 +64,36 @@ Running notes explaining every module, engineering decision, mathematical formul
 4. **Q: What does the EDA reveal about inverse design difficulty on `matbench_steels`?**
    - **A:** All 312 alloys in `matbench_steels` contain 10–13 elements and 100% of them contain `Co`, `Ni`, and `Mo`. Therefore, optimizing steels to reduce scarce/costly `Co`, `Mo`, and `Ni` moves into sparsely covered corners of composition space—making epistemic uncertainty ($\sigma_{\text{epi}}$) essential to flag extrapolation risk.
 
+---
+
+## Phase 2: Baselines (`Dummy`, `Magpie RF/XGB`, `CrabNet Reimpl`, `EWKAN-style`)
+
+### Module Summary
+- **`src/train/seed.py`:** Deterministic RNG seeding across Python, NumPy, and PyTorch (`CUBLAS_WORKSPACE_CONFIG=:4096:8`, `cudnn.deterministic=True`) plus CUDA peak VRAM measurement helpers.
+- **`src/data/featurizers.py`:**
+  - `compute_magpie_features`: Computes 132-d Magpie composition statistics (`ElementProperty.from_preset("magpie", impute_nan=False)`) leaving any missing values un-imputed so `FeatureScaler` fits fold-specific imputation strictly on training rows.
+  - `load_mat2vec_matrix`: Loads the 200-d Mat2Vec element table (`data/mat2vec.csv`, verified $Z=1..118$) with zero padding at index `0`.
+  - `formulas_to_tensors`: Pads variable-length `(Z, f)` compounds into `(elem_ids, fracs, pad_mask)`.
+- **`src/models/kan.py` (`KANLinear`, `KAN`):** Clean self-contained PyTorch De Boor B-spline layer $\phi(x) = w_b\, b(x) + w_s \sum_l c_l B_{l,p}(x)$ supporting configurable `base_activation` (`ReLU` for EWKAN-style, `SiLU` for EvKAN-Attn), `grid_size`, `spline_degree`, L1/entropy regularization, and exact `evaluate_edge_curves()`.
+- **`src/models/baselines.py`:**
+  - **Dummy Mean:** `DummyRegressor(strategy="mean")` sanity floor.
+  - **Magpie RF & XGBoost:** Tree ensembles on 132-d Magpie features (`FeatureScaler` fit strictly on training subsets; RF hyperparameters tuned on `inner_val` then refit on `outer_train`; XGBoost early-stopped on `inner_val`).
+  - **CrabNet (faithful PyTorch reimplementation, Wang et al. 2021):** Because official `crabnet==2.0.8` requires Python `<3.11`, we implement `SubCrab` directly in PyTorch: frozen Mat2Vec embeddings + linear & log2 sinusoidal `FractionalEncoder` (`resolution=5000`), 3-layer 4-head Transformer encoder (`d_model=512`, `dim_feedforward=2048`), residual MLP head `[1024, 512, 256, 128]`, masked element averaging, fractional jitter (`fudge=0.02`), and `RobustL1` heteroscedastic Laplace loss, early-stopped on `inner_val`.
+  - **EWKAN-style (Zu et al., 2026, `arXiv:2604.04636v1`):** Follows all confirmed paper equations: learnable element embeddings $E \in \mathbb{R}^{119 \times n}$, linear fraction-weighted pooling $f_{\text{comp}} = \sum_i f_i e_i$ (zero attention), and 2-layer KAN `[n, 2n+1, 1]` with `b(x) = ReLU(x)` residual basis and quadratic (`spline_degree=2`, order $k=3$) B-splines on `grid_size=5` intervals. Because optimizer, learning rate, batch size, and loss were not reported in the preprint, it is explicitly labelled **EWKAN-style** and trained with `AdamW` + standardized `MSELoss` + `inner_val` early stopping.
+- **`src/eval/metrics.py`:** Computes per-fold `MAE`, `RMSE`, and `R^2` and aggregates `mean` $\pm$ `std` (`ddof=1`).
+
+### Likely Examiner Questions & Answers
+
+1. **Q: Why does CrabNet use `d_model=512` and `[1024, 512, 256, 128]` (~12M parameters) while EWKAN uses only `[7, 15, 1]` or `[16, 33, 1]` (~2K–8K parameters)?**
+   - **A:** CrabNet was designed for large composition databases (tens of thousands of entries) with deep Transformer + MLP residual heads, which easily overparameterizes ultra-small experimental datasets like `matbench_steels` ($N=312$). EWKAN achieves extreme parameter efficiency via learnable univariate B-splines on low-dimensional embeddings, though its linear pooling discards pairwise inter-element context.
+
+2. **Q: Why couldn't you run `ElementProperty.from_preset("magpie", impute_nan=True)` globally before splitting?**
+   - **A:** Global imputation or standardization computes cross-dataset means before cross-validation splits, leaking test distribution statistics into training. Setting `impute_nan=False` and fitting `FeatureScaler` inside each fold preserves strict fold isolation.
+
+3. **Q: Why did you label your KAN baseline "EWKAN-style" instead of "EWKAN"?**
+   - **A:** Following scientific reproducibility rules, while `arXiv:2604.04636v1` confirms linear weighted embedding pooling, `[n, 2n+1, 1]` widths, `ReLU` residual basis, `g=5`, and quadratic B-splines (`order=3`), the preprint omits optimizer, learning-rate schedule, batch size, and training loss details. Labelling it "EWKAN-style" makes that distinction transparent.
+
+4. **Q: What did your Phase 2 baselines actually reveal on the two benchmarks?**
+   - **A:** On tiny `matbench_steels` ($N=312$), compact `EWKAN-style` (MAE `126.23 ± 12.22` MPa, `32.5 MiB` VRAM) beat 12M-param `CrabNet` (`136.74 ± 26.49` MPa, `314.6 MiB` VRAM) because `CrabNet` overfits ~211 training samples, though `Magpie XGBoost` (`104.93 ± 18.60` MPa) and `Magpie RF` (`106.59 ± 13.98` MPa) led overall using hand-crafted elemental statistics. Conversely, on 81-element `matbench_expt_gap` ($N=4,604$), `CrabNet` (`0.4644 ± 0.0467` eV MAE) beat attention-free `EWKAN-style` (`0.5562 ± 0.0238` eV MAE) because self-attention models inter-element interactions that linear pooling drops, while `Magpie XGBoost` achieved `0.4194 ± 0.0174` eV MAE. This directly motivates `EvKAN-Attn` combining attention, domain element features, and compact KAN heads.
+
+

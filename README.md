@@ -33,7 +33,8 @@ python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/verify_matbench_folds.py
 .venv/bin/python -m scripts.run_eda
-.venv/bin/pytest tests/test_phase0_env.py tests/test_data.py
+CUBLAS_WORKSPACE_CONFIG=:4096:8 .venv/bin/python -m src.train.run_baselines
+.venv/bin/pytest
 ```
 
-*(Single-command train, evaluate, optimize, and launch instructions will be added as Phases 2–7 are completed.)*
+*(Single-command EvKAN-Attn train, evaluate, optimize, and workbench launch instructions will be added as Phases 3–7 are completed.)*

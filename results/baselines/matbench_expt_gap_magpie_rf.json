@@ -1,0 +1,93 @@
+{
+  "label": "Random Forest (Magpie 132-d)",
+  "summary": {
+    "mae": {
+      "mean": 0.4440948782370408,
+      "std": 0.020710338402105077
+    },
+    "rmse": {
+      "mean": 0.8177163556610958,
+      "std": 0.07002927931031316
+    },
+    "r2": {
+      "mean": 0.6763174451122833,
+      "std": 0.04929501495936016
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "mae": 0.4363429168088515,
+      "rmse": 0.8022035060685392,
+      "r2": 0.6406836586562927
+    },
+    {
+      "fold": 1,
+      "mae": 0.4348485993485341,
+      "rmse": 0.7613333223864511,
+      "r2": 0.7463974579245067
+    },
+    {
+      "fold": 2,
+      "mae": 0.4804579768367715,
+      "rmse": 0.9399098961247921,
+      "r2": 0.6205022939550864
+    },
+    {
+      "fold": 3,
+      "mae": 0.42892099756992896,
+      "rmse": 0.7920593988000868,
+      "r2": 0.6968855428294456
+    },
+    {
+      "fold": 4,
+      "mae": 0.4399039006211179,
+      "rmse": 0.7930756549256099,
+      "r2": 0.6771182721960858
+    }
+  ],
+  "fold_meta": [
+    {
+      "fold": 0,
+      "selected_params": {
+        "max_features": 1.0,
+        "min_samples_leaf": 1
+      },
+      "inner_val_mae": 0.44622659795057246
+    },
+    {
+      "fold": 1,
+      "selected_params": {
+        "max_features": "sqrt",
+        "min_samples_leaf": 1
+      },
+      "inner_val_mae": 0.4879626013949881
+    },
+    {
+      "fold": 2,
+      "selected_params": {
+        "max_features": 0.3,
+        "min_samples_leaf": 1
+      },
+      "inner_val_mae": 0.4280044520795661
+    },
+    {
+      "fold": 3,
+      "selected_params": {
+        "max_features": 0.3,
+        "min_samples_leaf": 1
+      },
+      "inner_val_mae": 0.4424922965641954
+    },
+    {
+      "fold": 4,
+      "selected_params": {
+        "max_features": 1.0,
+        "min_samples_leaf": 1
+      },
+      "inner_val_mae": 0.4186043713080167
+    }
+  ],
+  "elapsed_sec": 77.24,
+  "peak_vram_mb": 0.0
+}

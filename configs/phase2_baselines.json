@@ -1,0 +1,67 @@
+{
+  "phase": "phase2_baselines",
+  "seed": 42,
+  "val_fraction": 0.15,
+  "models": {
+    "dummy_mean": {
+      "label": "Dummy Mean Predictor"
+    },
+    "magpie_rf": {
+      "label": "Random Forest (Magpie 132-d)",
+      "n_estimators": 500,
+      "max_features_grid": ["sqrt", 0.3, 1.0],
+      "min_samples_leaf_grid": [1, 3]
+    },
+    "magpie_xgb": {
+      "label": "XGBoost (Magpie 132-d)",
+      "n_estimators": 1500,
+      "learning_rate": 0.03,
+      "max_depth_grid": [4, 6],
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "early_stopping_rounds": 50
+    },
+    "crabnet_reimpl": {
+      "label": "CrabNet (faithful PyTorch reimplementation, Wang et al. 2021)",
+      "d_model": 512,
+      "n_layers": 3,
+      "heads": 4,
+      "dim_feedforward": 2048,
+      "dropout": 0.1,
+      "out_hidden": [1024, 512, 256, 128],
+      "pe_resolution": 5000,
+      "ple_resolution": 5000,
+      "fudge": 0.02,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "epochs_by_task": {
+        "matbench_steels": 150,
+        "matbench_expt_gap": 80
+      },
+      "batch_size_by_task": {
+        "matbench_steels": 32,
+        "matbench_expt_gap": 128
+      },
+      "patience": 25
+    },
+    "ewkan_style": {
+      "label": "EWKAN-style (attention-free linear-pooled KAN, Zu et al. 2026)",
+      "embed_dims_grid": [7, 16],
+      "grid_size": 5,
+      "spline_degree": 2,
+      "grid_range": [-2.5, 2.5],
+      "base_activation": "relu",
+      "lr": 0.005,
+      "weight_decay": 0.0001,
+      "epochs_by_task": {
+        "matbench_steels": 250,
+        "matbench_expt_gap": 120
+      },
+      "batch_size_by_task": {
+        "matbench_steels": 32,
+        "matbench_expt_gap": 128
+      },
+      "patience": 30
+    }
+  }
+}

@@ -26,4 +26,15 @@
   - Generated [eda_summary.json](file:///home/PRIME1895/Ev-KAN/results/eda/eda_summary.json), [EDA.md](file:///home/PRIME1895/Ev-KAN/docs/EDA.md), and 3 plots in `results/eda/`.
   - Key findings: `53.21%` (`2,450/4,604`) of `matbench_expt_gap` are zero-gap metals; steels average `11.72` elements/compound with `Co`, `Ni`, `Mo` in 100% of rows; `matbench_expt_gap` spans `81` unique elements and contains `3` normalized stoichiometry duplicate pairs with divergent experimental band gaps (`Cu1.8S1`/`Cu9S5`, `In1.5Cu0.5Se2.5`/`In3CuSe5`, `Te0.5Se0.5`/`TeSe`).
 - **Verification:** `pytest tests/test_phase0_env.py tests/test_data.py` passed (`40/40` tests).
-- **Awaiting user approval before starting Phase 2 (Baselines).**
+
+## Phase 2 — Baselines (Completed)
+
+- **Modules & configs:** [seed.py](file:///home/PRIME1895/Ev-KAN/src/train/seed.py), [featurizers.py](file:///home/PRIME1895/Ev-KAN/src/data/featurizers.py), [kan.py](file:///home/PRIME1895/Ev-KAN/src/models/kan.py), [baselines.py](file:///home/PRIME1895/Ev-KAN/src/models/baselines.py), [metrics.py](file:///home/PRIME1895/Ev-KAN/src/eval/metrics.py), [run_baselines.py](file:///home/PRIME1895/Ev-KAN/src/train/run_baselines.py), [phase2_baselines.json](file:///home/PRIME1895/Ev-KAN/configs/phase2_baselines.json), [test_baselines.py](file:///home/PRIME1895/Ev-KAN/tests/test_baselines.py).
+- **Important implementation labels:**
+  - `crabnet_reimpl`: Faithful PyTorch reimplementation of Wang et al. (2021) (`SubCrab` with `data/mat2vec.csv`, linear + log2 `FractionalEncoder`, 3-layer 4-head Transformer, `RobustL1` loss; `11,987,206` params) since official `crabnet==2.0.8` requires Python `<3.11`.
+  - `ewkan_style`: Attention-free linear-pooled composition KAN following Zu et al. (`arXiv:2604.04636v1`, 2026) (`[n, 2n+1, 1]`, `ReLU` residual + quadratic B-splines `g=5, degree=2`), with `n in {7, 16}` (`1,985` or `6,987` params) selected on inner validation and documented `AdamW` + `MSE` training (unspecified in preprint).
+- **5-Fold Outer CV Results (mean ± std across 5 folds, saved in [baselines_summary.json](file:///home/PRIME1895/Ev-KAN/results/baselines/baselines_summary.json)):**
+  - `matbench_steels` (MPa): `dummy_mean` MAE `229.74 ± 10.84` / RMSE `301.22 ± 23.99` / $R^2$ `-0.009 ± 0.006`; `magpie_rf` MAE `106.59 ± 13.98` / RMSE `154.13 ± 30.82` / $R^2$ `0.725 ± 0.116`; `magpie_xgb` MAE `104.93 ± 18.60` / RMSE `155.62 ± 35.11` / $R^2$ `0.724 ± 0.104`; `crabnet_reimpl` MAE `136.74 ± 26.49` / RMSE `206.89 ± 36.68` / $R^2$ `0.515 ± 0.148` (`314.6 MiB` VRAM); `ewkan_style` MAE `126.23 ± 12.22` / RMSE `186.79 ± 17.04` / $R^2$ `0.601 ± 0.103` (`32.5 MiB` VRAM).
+  - `matbench_expt_gap` (eV): `dummy_mean` MAE `1.1435 ± 0.0347` / RMSE `1.4438 ± 0.0791` / $R^2$ `-0.0024 ± 0.0018`; `magpie_rf` MAE `0.4441 ± 0.0207` / RMSE `0.8177 ± 0.0700` / $R^2$ `0.676 ± 0.049`; `magpie_xgb` MAE `0.4194 ± 0.0174` / RMSE `0.7962 ± 0.0663` / $R^2$ `0.693 ± 0.045`; `crabnet_reimpl` MAE `0.4644 ± 0.0467` / RMSE `0.9860 ± 0.0871` / $R^2$ `0.532 ± 0.056` (`326.1 MiB` VRAM); `ewkan_style` MAE `0.5562 ± 0.0238` / RMSE `1.0357 ± 0.0940` / $R^2$ `0.484 ± 0.057` (`33.5 MiB` VRAM).
+- **Verification:** `pytest` passed (`44/44` tests).
+- **Awaiting user approval before starting Phase 3 (EvKAN-Attn model).**
