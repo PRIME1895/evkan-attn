@@ -1,0 +1,40 @@
+{
+  "phase": "phase3_evkan_attn",
+  "seed": 42,
+  "val_fraction": 0.15,
+  "model": {
+    "d_model": 64,
+    "d_elem": 32,
+    "d_frac": 32,
+    "n_layers": 2,
+    "n_heads": 4,
+    "d_kan_hidden": 32,
+    "d_head_hidden": 32,
+    "grid_size": 5,
+    "spline_degree": 3,
+    "grid_range": [-2.5, 2.5],
+    "base_activation": "silu",
+    "dropout": 0.1,
+    "use_attention": true,
+    "use_kan": true,
+    "use_fraction_encoding": true,
+    "evidential": true,
+    "eps": 1e-4
+  },
+  "training": {
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "grad_clip": 2.0,
+    "kan_reg_weight": 1e-5,
+    "lambda_grid": [0.001, 0.005, 0.01, 0.05, 0.1],
+    "epochs_by_task": {
+      "matbench_steels": 250,
+      "matbench_expt_gap": 150
+    },
+    "batch_size_by_task": {
+      "matbench_steels": 32,
+      "matbench_expt_gap": 128
+    },
+    "patience": 30
+  }
+}

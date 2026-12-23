@@ -37,4 +37,16 @@
   - `matbench_steels` (MPa): `dummy_mean` MAE `229.74 ± 10.84` / RMSE `301.22 ± 23.99` / $R^2$ `-0.009 ± 0.006`; `magpie_rf` MAE `106.59 ± 13.98` / RMSE `154.13 ± 30.82` / $R^2$ `0.725 ± 0.116`; `magpie_xgb` MAE `104.93 ± 18.60` / RMSE `155.62 ± 35.11` / $R^2$ `0.724 ± 0.104`; `crabnet_reimpl` MAE `136.74 ± 26.49` / RMSE `206.89 ± 36.68` / $R^2$ `0.515 ± 0.148` (`314.6 MiB` VRAM); `ewkan_style` MAE `126.23 ± 12.22` / RMSE `186.79 ± 17.04` / $R^2$ `0.601 ± 0.103` (`32.5 MiB` VRAM).
   - `matbench_expt_gap` (eV): `dummy_mean` MAE `1.1435 ± 0.0347` / RMSE `1.4438 ± 0.0791` / $R^2$ `-0.0024 ± 0.0018`; `magpie_rf` MAE `0.4441 ± 0.0207` / RMSE `0.8177 ± 0.0700` / $R^2$ `0.676 ± 0.049`; `magpie_xgb` MAE `0.4194 ± 0.0174` / RMSE `0.7962 ± 0.0663` / $R^2$ `0.693 ± 0.045`; `crabnet_reimpl` MAE `0.4644 ± 0.0467` / RMSE `0.9860 ± 0.0871` / $R^2$ `0.532 ± 0.056` (`326.1 MiB` VRAM); `ewkan_style` MAE `0.5562 ± 0.0238` / RMSE `1.0357 ± 0.0940` / $R^2$ `0.484 ± 0.057` (`33.5 MiB` VRAM).
 - **Verification:** `pytest` passed (`44/44` tests).
-- **Awaiting user approval before starting Phase 3 (EvKAN-Attn model).**
+
+## Phase 3 — EvKAN-Attn Model (Completed)
+
+- **Model & training modules:** [evkan_attn.py](file:///home/PRIME1895/Ev-KAN/src/models/evkan_attn.py), [losses.py](file:///home/PRIME1895/Ev-KAN/src/train/losses.py), [trainer.py](file:///home/PRIME1895/Ev-KAN/src/train/trainer.py), [phase3_evkan_attn.json](file:///home/PRIME1895/Ev-KAN/configs/phase3_evkan_attn.json), [profile_evkan_phase3.py](file:///home/PRIME1895/Ev-KAN/scripts/profile_evkan_phase3.py), [test_evkan_attn.py](file:///home/PRIME1895/Ev-KAN/tests/test_evkan_attn.py).
+- **Architecture highlights:**
+  - `152,420` trainable parameters (vs `11,987,206` in CrabNet reimpl; parameter-matched `MLP` ablation has `153,284` params).
+  - L2-normalized frozen `Mat2Vec` projection + learned residual element embedding (`d_elem=32`) concatenated with continuous linear+$\log_{10}$ `SinusoidalFractionEncoding` (`d_frac=32`), 2-layer 4-head composition-restricted masked self-attention with custom cubic De Boor `KANLinear` feed-forward blocks (`grid_size=5, spline_degree=3, base_activation="silu"`), fraction-weighted pooling, and NIG evidential KAN head $(\gamma, \nu, \alpha, \beta)$ with `softplus + eps` positivity and $\alpha > 1 + \varepsilon$.
+  - Student-t marginal NLL verified numerically against `scipy.stats.t.logpdf`, plus evidence regularizer $|y-\gamma|(2\nu+\alpha)$ tuned over $\lambda \in \{0.001, 0.005, 0.01, 0.05, 0.1\}$ strictly on inner validation NLL.
+- **Fold-0 Hardware & Sanity Profile ([phase3_profile.json](file:///home/PRIME1895/Ev-KAN/results/phase3_profile.json)):**
+  - `matbench_steels` fold 0: `152,420` params, peak VRAM `65.18 MiB`, `20.81s` (5-$\lambda$ search), selected $\lambda=0.01$, fold-0 test MAE `125.40` MPa / $R^2$ `0.6353`.
+  - `matbench_expt_gap` fold 0: `152,420` params, peak VRAM `73.64 MiB`, `88.42s` (5-$\lambda$ search), selected $\lambda=0.001$, fold-0 test MAE `0.4271` eV / $R^2$ `0.5214`.
+- **Verification:** `pytest` passed (`52/52` tests, including output constraints, padding mask zero-attention & invariance, permutation invariance, exact `scipy` NLL match, $\sigma_y^2$ variance unscaling, 16-sample overfit on GPU, and ablation variant parity).
+- **Awaiting user approval before starting Phase 4 (Full 5-Fold × 3-Seed Evaluation, Ablations, UQ, OOD, Stress Tests & Interpretability).**

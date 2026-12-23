@@ -96,4 +96,33 @@ Running notes explaining every module, engineering decision, mathematical formul
 4. **Q: What did your Phase 2 baselines actually reveal on the two benchmarks?**
    - **A:** On tiny `matbench_steels` ($N=312$), compact `EWKAN-style` (MAE `126.23 ± 12.22` MPa, `32.5 MiB` VRAM) beat 12M-param `CrabNet` (`136.74 ± 26.49` MPa, `314.6 MiB` VRAM) because `CrabNet` overfits ~211 training samples, though `Magpie XGBoost` (`104.93 ± 18.60` MPa) and `Magpie RF` (`106.59 ± 13.98` MPa) led overall using hand-crafted elemental statistics. Conversely, on 81-element `matbench_expt_gap` ($N=4,604$), `CrabNet` (`0.4644 ± 0.0467` eV MAE) beat attention-free `EWKAN-style` (`0.5562 ± 0.0238` eV MAE) because self-attention models inter-element interactions that linear pooling drops, while `Magpie XGBoost` achieved `0.4194 ± 0.0174` eV MAE. This directly motivates `EvKAN-Attn` combining attention, domain element features, and compact KAN heads.
 
+---
+
+## Phase 3: EvKAN-Attn Model Architecture
+
+### Module Summary
+- **`src/models/evkan_attn.py` (`EvKANAttn`, `SinusoidalFractionEncoding`, `CompositionAttentionBlock`, `EvidentialHead`):**
+  - **Input Representation:** Each constituent element $e_i$ combines a frozen L2-normalized 200-d `Mat2Vec` domain embedding projected to `d_elem=32` with a learned residual embedding (`padding_idx=0` zeroed) and `LayerNorm`, concatenated with a continuous differentiable 32-d `SinusoidalFractionEncoding` combining linear-$f_i$ and $\log_{10}(f_i)$ Fourier features (resolving trace dopants like $10^{-4}$ in steels without CrabNet's non-differentiable 5000-bin discretization).
+  - **Composition-Restricted Masked Self-Attention:** Explicit scaled dot-product multi-head self-attention (`2` layers, `4` heads, `d_model=64`) masks padded keys (`-1e9` before softmax) and zeroes padded query rows/outputs so padded tokens receive exactly `0.0` attention and never leak into real tokens. Zero sequence-position encoding guarantees strict permutation invariance across arbitrary element orderings.
+  - **KAN Interaction & Head Layers:** Replaces dense feed-forward MLPs with clean custom `KANLinear` / `KAN` layers (`SiLU` residual base + cubic `degree=3` De Boor B-splines on `grid_size=5` intervals). Supports ablation toggles (`use_attention`, `use_kan` with parameter-matched MLP, `use_fraction_encoding`, `evidential`) cleanly in one codebase.
+  - **Fraction-Weighted Pooling:** Aggregates contextualized element vectors via convex stoichiometry weights $z = \sum_i f_i h_i$.
+  - **Deep Evidential Regression Head:** Outputs Normal-Inverse-Gamma parameters $(\gamma, \nu, \alpha, \beta)$ with $\nu = \text{softplus}(\cdot) + \varepsilon$, $\alpha = \text{softplus}(\cdot) + 1 + \varepsilon$, $\beta = \text{softplus}(\cdot) + \varepsilon$ ($\varepsilon = 10^{-4}$), yielding $\hat{y} = \gamma$, $\sigma_{\text{ale}}^2 = \frac{\beta}{\alpha - 1}$, and $\sigma_{\text{epi}}^2 = \frac{\beta}{\nu(\alpha - 1)}$.
+- **`src/train/losses.py` (`nig_nll_loss`, `evidential_reg_loss`, `evidential_loss`):** Exact Student-t marginal NLL (verified numerically against `scipy.stats.t.logpdf`) plus evidence regularizer $|y - \gamma|(2\nu + \alpha)$ following Amini et al. (2020).
+- **`src/train/trainer.py`:** GPU-resident training with `TargetScaler`, inner-validation tuning of $\lambda \in \{0.001, 0.005, 0.01, 0.05, 0.1\}$ via validation Student-t NLL ($\text{NLL}_{\text{orig}} = \text{NLL}_{\text{scaled}} + \log\sigma_y$), and exact variance unscaling ($\sigma^2_{\text{orig}} = \sigma_y^2 \sigma^2_{\text{scaled}}$).
+
+### Likely Examiner Questions & Answers
+
+1. **Q: Why use a custom `KANLinear` implementation instead of `pykan` or an external repo?**
+   - **A:** `efficient-kan` is not packaged on PyPI and `pykan` carries heavy symbolic-plotting dependencies and older training conventions. Writing a clean De Boor B-spline `KANLinear` with cuBLAS `F.linear` contraction gives full mathematical transparency, avoids Triton JIT slowdowns on GPU, and exposes `evaluate_edge_curves()` directly for Phase 4/6 interpretability.
+
+2. **Q: How do you guarantee padding never affects attention and element order never changes predictions?**
+   - **A:** First, there is no sequence-index positional encoding—each token depends only on `(Z_i, f_i)`. Second, `CompositionAttentionBlock` fills `-1e9` on all padded key positions before `softmax`, zeroes padded rows/outputs before `LayerNorm`/FFN residuals, and pools via $\sum_i f_i h_i$ where padded $f_i=0$. Both properties are verified by exact tests in `tests/test_evkan_attn.py`.
+
+3. **Q: Why scale predicted variances by $\sigma_y^2$ when undoing `TargetScaler`?**
+   - **A:** Because standardized targets satisfy $\tilde{y} = (y - \mu_y)/\sigma_y$, any variance in standardized units transforms quadratically under scaling by $\sigma_y$: $\text{Var}(y) = \sigma_y^2 \text{Var}(\tilde{y})$, while standard deviations ($\sigma_{\text{ale}}, \sigma_{\text{epi}}$) scale linearly by $\sigma_y$. Similarly, the continuous Student-t NLL in original units shifts by $+\log\sigma_y$.
+
+4. **Q: Why tune the evidence regularizer weight $\lambda$ on inner validation NLL instead of fixing a constant?**
+   - **A:** Too small a $\lambda$ lets the head inflate $(\nu, \alpha)$ on training residuals (underestimating uncertainty), whereas too large a $\lambda$ suppresses $(\nu, \alpha)$ toward $(\varepsilon, 1+\varepsilon)$ and degrades accuracy. Tuning $\lambda$ strictly on `inner_val` balances sharpness and calibration without leaking outer test splits. On fold-0 profiling (`results/phase3_profile.json`), inner validation selected $\lambda = 0.01$ on `matbench_steels` (`152,420` params, `65.18 MiB` peak VRAM, `20.8s`) and $\lambda = 0.001$ on `matbench_expt_gap` (`73.64 MiB` peak VRAM, `88.4s`)—well below the `1.5 GB` laptop VRAM budget.
+
+
 

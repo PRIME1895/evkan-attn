@@ -1,0 +1,170 @@
+{
+  "config": {
+    "phase": "phase3_evkan_attn",
+    "seed": 42,
+    "val_fraction": 0.15,
+    "model": {
+      "d_model": 64,
+      "d_elem": 32,
+      "d_frac": 32,
+      "n_layers": 2,
+      "n_heads": 4,
+      "d_kan_hidden": 32,
+      "d_head_hidden": 32,
+      "grid_size": 5,
+      "spline_degree": 3,
+      "grid_range": [
+        -2.5,
+        2.5
+      ],
+      "base_activation": "silu",
+      "dropout": 0.1,
+      "use_attention": true,
+      "use_kan": true,
+      "use_fraction_encoding": true,
+      "evidential": true,
+      "eps": 0.0001
+    },
+    "training": {
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "grad_clip": 2.0,
+      "kan_reg_weight": 1e-05,
+      "lambda_grid": [
+        0.001,
+        0.005,
+        0.01,
+        0.05,
+        0.1
+      ],
+      "epochs_by_task": {
+        "matbench_steels": 250,
+        "matbench_expt_gap": 150
+      },
+      "batch_size_by_task": {
+        "matbench_steels": 32,
+        "matbench_expt_gap": 128
+      },
+      "patience": 30
+    }
+  },
+  "device": "cuda:0",
+  "fold_0_profiles": {
+    "matbench_steels": {
+      "n_params": 152420,
+      "selected_lambda": 0.01,
+      "best_epoch": 28,
+      "peak_vram_mb": 65.18,
+      "elapsed_sec": 20.81,
+      "val_mae": 91.6083,
+      "val_nll": 6.2506,
+      "fold_0_test_metrics": {
+        "mae": 125.40263938969892,
+        "rmse": 176.56903715075052,
+        "r2": 0.6353084993838312
+      },
+      "mean_aleatoric_std": 52.14142866064844,
+      "mean_epistemic_std": 59.253516963302104,
+      "lambda_tuning": [
+        {
+          "lambda": 0.001,
+          "best_epoch": 21,
+          "val_score": 6.558827297985031,
+          "val_mae": 137.57156458760534,
+          "val_nll": 6.558827297985031,
+          "n_params": 152420
+        },
+        {
+          "lambda": 0.005,
+          "best_epoch": 24,
+          "val_score": 6.458063142597153,
+          "val_mae": 112.14744675586739,
+          "val_nll": 6.458063142597153,
+          "n_params": 152420
+        },
+        {
+          "lambda": 0.01,
+          "best_epoch": 28,
+          "val_score": 6.250596063434555,
+          "val_mae": 91.60829263558863,
+          "val_nll": 6.250596063434555,
+          "n_params": 152420
+        },
+        {
+          "lambda": 0.05,
+          "best_epoch": 20,
+          "val_score": 6.555748837291672,
+          "val_mae": 120.56733686538263,
+          "val_nll": 6.555748837291672,
+          "n_params": 152420
+        },
+        {
+          "lambda": 0.1,
+          "best_epoch": 24,
+          "val_score": 6.4038353732223054,
+          "val_mae": 106.9282887945856,
+          "val_nll": 6.4038353732223054,
+          "n_params": 152420
+        }
+      ]
+    },
+    "matbench_expt_gap": {
+      "n_params": 152420,
+      "selected_lambda": 0.001,
+      "best_epoch": 76,
+      "peak_vram_mb": 73.64,
+      "elapsed_sec": 88.42,
+      "val_mae": 0.3695,
+      "val_nll": -0.6491,
+      "fold_0_test_metrics": {
+        "mae": 0.4271290135561244,
+        "rmse": 0.925862199436606,
+        "r2": 0.5213692859986883
+      },
+      "mean_aleatoric_std": 0.28335560599004234,
+      "mean_epistemic_std": 0.21985989314797827,
+      "lambda_tuning": [
+        {
+          "lambda": 0.001,
+          "best_epoch": 76,
+          "val_score": -0.6490909556345298,
+          "val_mae": 0.3694651532011553,
+          "val_nll": -0.6490909556345298,
+          "n_params": 152420
+        },
+        {
+          "lambda": 0.005,
+          "best_epoch": 7,
+          "val_score": -0.05359483756583472,
+          "val_mae": 0.478310962621606,
+          "val_nll": -0.05359483756583472,
+          "n_params": 152420
+        },
+        {
+          "lambda": 0.01,
+          "best_epoch": 29,
+          "val_score": -0.5280512670473411,
+          "val_mae": 0.42199391859210356,
+          "val_nll": -0.5280512670473411,
+          "n_params": 152420
+        },
+        {
+          "lambda": 0.05,
+          "best_epoch": 25,
+          "val_score": -0.4786487320856406,
+          "val_mae": 0.3927694071457997,
+          "val_nll": -0.4786487320856406,
+          "n_params": 152420
+        },
+        {
+          "lambda": 0.1,
+          "best_epoch": 52,
+          "val_score": -0.5496243933634116,
+          "val_mae": 0.37766724609964786,
+          "val_nll": -0.5496243933634116,
+          "n_params": 152420
+        }
+      ]
+    }
+  }
+}
